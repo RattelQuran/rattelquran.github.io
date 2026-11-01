@@ -1,0 +1,17 @@
+{
+  "name": "منصة رتّل لتحفيظ القرآن الكريم - بوابة الطالبة سما",
+  "short_name": "بوابة سما - رتّل",
+  "start_url": "/sama/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#fdf8ef",
+  "theme_color": "#008f89",
+  "icons": [
+    {
+      "src": "/rattel-logo-official.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}

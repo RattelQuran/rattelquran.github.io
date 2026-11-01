@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>منصة دفتر حضور ومتابعة رتّل – الإدارة والمعلمين والمشرفات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #008F89;
+      --teal-soft: #70D1B2;
+      --gold: #D99A00;
+      --gold-soft: #FDCC5E;
+      --cream: #FDF8EF;
+      --mint: #DFF3EC;
+      --ink: #1E3A38;
+      --muted: #627574;
+      --line: #ECE4D3;
+      --red: #B4544B;
+      --red-soft: #FCE8E6;
+      --purple: #6D28D9;
+      --purple-soft: #F3E8FF;
+      --white: #FFFFFF;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 95px;
+      line-height: 1.5;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(30, 58, 56, 0.06);
+      padding: 12px 16px 0;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), #006661);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 3px 8px rgba(0, 143, 137, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .supervisor-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .edit-link {
+      color: var(--teal);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-size: 12px;
+    }
+
+    /* Switchers */
+    .group-switcher {
+      display: flex;
+      gap: 6px;
+      background: var(--cream);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      overflow-x: auto;
+    }
+
+    .group-btn {
+      flex: 1;
+      min-height: 36px;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .group-btn.active {
+      background: var(--teal);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(0, 143, 137, 0.25);
+    }
+
+    .group-btn.alaa-active {
+      background: var(--purple);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+    }
+
+    .group-btn.teacher-active {
+      background: #0F766E;
+      color: var(--white);
+    }
+
+    /* Date Navigator */
+    .date-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      background: #FAF5E8;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .today-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--teal);
+      background: var(--mint);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .date-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      flex: 1;
+    }
+
+    /* Tabs */
+    .tabs-row {
+      display: flex;
+      border-top: 1px solid var(--line);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+      background: rgba(0, 143, 137, 0.05);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+
+    /* Warning Box */
+    .warning-box {
+      background: #FFF9E6;
+      border: 1px solid var(--gold-soft);
+      border-right: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .warning-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: #946600;
+      margin-bottom: 6px;
+    }
+
+    .warning-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Chips */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .chip-teal { background: var(--mint); color: var(--teal); border-color: var(--teal-soft); }
+    .chip-gold { background: #FFF4D4; color: #9A6B00; border-color: var(--gold-soft); }
+    .chip-red { background: var(--red-soft); color: var(--red); border-color: #E6B0AA; }
+    .chip-muted { background: #EEF2F1; color: var(--muted); border-color: #D5DFDD; }
+    .chip-alaa { background: var(--purple-soft); color: var(--purple); border-color: #DDD6FE; }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      border-right: 5px solid var(--line);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(30, 58, 56, 0.03);
+    }
+
+    .card.status-present { border-right-color: var(--teal); }
+    .card.status-late { border-right-color: var(--gold); }
+    .card.status-absent { border-right-color: var(--red); }
+    .card.status-excused { border-right-color: var(--teal-soft); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .student-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-line {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .viewer-time-box {
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .viewer-time {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1.1;
+    }
+
+    .viewer-time-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Status Buttons */
+    .status-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .status-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #FAF8F3;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .status-btn.active-present { background: var(--teal); color: var(--white); border-color: var(--teal); }
+    .status-btn.active-late { background: var(--gold); color: var(--white); border-color: var(--gold); }
+    .status-btn.active-absent { background: var(--red); color: var(--white); border-color: var(--red); }
+    .status-btn.active-excused { background: var(--muted); color: var(--white); border-color: var(--muted); }
+
+    /* Report Box inside Session Card */
+    .report-box {
+      background: #F8FCFA;
+      border: 1px solid #CBE8DF;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    /* Card Actions */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .action-btn {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .action-btn.primary { background: var(--mint); color: var(--teal); border-color: var(--teal-soft); }
+    .action-btn.purple { background: var(--purple-soft); color: var(--purple); border-color: #DDD6FE; }
+    .action-btn.whatsapp { background: #E8F8EE; color: #15803D; border-color: #BBF7D0; }
+    .action-btn.danger { background: var(--red-soft); color: var(--red); border-color: #E6B0AA; }
+
+    /* Data Tables (Admin Finance & Follow-up) */
+    .table-wrapper {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(30, 58, 56, 0.03);
+    }
+
+    table.rattel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 720px;
+    }
+
+    table.rattel-table th {
+      background: #F4EFE3;
+      color: var(--ink);
+      font-weight: 800;
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--line);
+      white-space: nowrap;
+    }
+
+    table.rattel-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    table.rattel-table tr:hover td {
+      background: #FCF9F2;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+    }
+
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 21px; font-weight: 800; color: var(--teal); margin-top: 2px; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* Footer Box */
+    .footer-box {
+      margin-top: 16px;
+      text-align: center;
+      padding: 14px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+    }
+
+    .full-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .helper-note { font-size: 12px; color: var(--muted); }
+
+    /* Monthly Squares */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #EFECE6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+    .day-squares { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .day-sq {
+      width: 32px; height: 32px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; border: 1px solid var(--line);
+      background: #FAF8F3; color: var(--ink);
+    }
+    .day-sq.sq-present { background: var(--teal); color: var(--white); border-color: var(--teal); }
+    .day-sq.sq-late { background: var(--gold); color: var(--white); border-color: var(--gold); }
+    .day-sq.sq-absent { background: var(--red); color: var(--white); border-color: var(--red); }
+    .day-sq.sq-excused { background: var(--teal-soft); color: var(--ink); border-color: var(--teal); }
+    .day-sq.sq-unrecorded-past { border: 1.5px dashed var(--red); color: var(--red); background: #FFF5F5; }
+
+    /* Payment Row */
+    .payment-row {
+      background: #FAF6EC;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Floating Add Button */
+    .fab-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 95;
+      min-height: 50px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 143, 137, 0.35);
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 58, 56, 0.45);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      background: var(--white);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 28px;
+      overflow-y: auto;
+    }
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+    .form-control {
+      width: 100%; min-height: 40px; padding: 7px 10px;
+      border-radius: 9px; border: 1px solid var(--line);
+      font-size: 14px; background: #FAF8F3; color: var(--ink);
+    }
+    .slot-edit-row {
+      display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+      border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; background: #FAF8F3;
+    }
+
+    .toast-container {
+      position: fixed; bottom: 24px; right: 20px; z-index: 300;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      background: var(--ink); color: var(--white); padding: 10px 16px;
+      border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    /* Admin Universal Icon & Element Edit Mode */
+    .admin-edit-banner {
+      display: none;
+      background: linear-gradient(90deg, #FEF3C7, #FDE68A);
+      border: 2px dashed var(--gold);
+      color: #78350F;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.admin-edit-mode .admin-edit-banner {
+      display: flex;
+    }
+    body.admin-edit-mode [data-ui-key],
+    body.admin-edit-mode .tab-btn,
+    body.admin-edit-mode .group-btn,
+    body.admin-edit-mode .action-btn,
+    body.admin-edit-mode .status-btn,
+    body.admin-edit-mode .chip,
+    body.admin-edit-mode .logo-badge,
+    body.admin-edit-mode #pageMainTitle {
+      outline: 2px dashed var(--gold) !important;
+      outline-offset: 2px;
+      cursor: pointer !important;
+      position: relative;
+    }
+    body.admin-edit-mode [data-ui-key]:hover,
+    body.admin-edit-mode .tab-btn:hover,
+    body.admin-edit-mode .group-btn:hover,
+    body.admin-edit-mode .action-btn:hover {
+      background-color: #FEF3C7 !important;
+      color: #78350F !important;
+    }
+    .day-sq {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      user-select: none;
+    }
+    .day-sq:hover {
+      transform: scale(1.12);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .editable-click {
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(0, 143, 137, 0.45);
+    }
+    .editable-click:hover {
+      color: var(--teal);
+    }
+    .icon-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 6px;
+      margin: 8px 0 14px;
+      max-height: 190px;
+      overflow-y: auto;
+      padding: 8px;
+      background: #FAF8F3;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .icon-pick-btn {
+      font-size: 20px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+    .icon-pick-btn:hover {
+      background: var(--mint);
+      border-color: var(--teal);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div id="adminEditBanner" class="admin-edit-banner">
+        <span>🛠️ <strong>وضع تعديل الأيقونات والعناصر مفعّل للمسؤول:</strong> اضغطي على أي أيقونة أو زر أو تبويب أو عنوان أو شعار في الصفحة لتعديله فورًا!</span>
+        <div style="display:flex; gap:6px;">
+          <button class="action-btn primary" onclick="openCustomUiModal()">📋 قائمة كل الأيقونات والأزرار</button>
+          <button class="action-btn danger" onclick="toggleAdminEditMode()">إنهاء وضع التعديل ✕</button>
+        </div>
+      </div>
+      <div class="brand-row">
+        <div class="brand-right">
+          <img id="brandLogoImg" data-ui-key="logo" class="logo-badge" src="/__l5e/assets-v1/7ed5f15d-4bf9-4b85-91cb-8bbe3763c1f0/rattel-logo.jpg" alt="أكاديمية رتّل" style="object-fit:cover; background:#fff;" title="اضغط لتعديل الشعار">
+          <div class="brand-title">
+            <h1 id="pageMainTitle" data-ui-key="main_title">منصة دفتر حضور ومتابعة رتّل</h1>
+            <div class="supervisor-sub">
+              <span id="roleBadgeText">المديرة: <strong id="supervisorNameLabel">أم شهاب</strong> (<span style="direction:ltr;display:inline-block;">rattelquran476@gmail.com</span>)</span>
+              <button class="edit-link" onclick="editSupervisorName()">(تعديل الاسم)</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button id="btnTodayTop" data-ui-key="btn_today" class="today-btn" onclick="goToday()">اليوم</button>
+          <button id="btnAdminEditMode" class="action-btn" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B; font-weight:800;" onclick="toggleAdminEditMode()" title="تفعيل التعديل الحر على أي أيقونة أو زر">🛠️ تعديل الأيقونات</button>
+          <button id="btnLinksTop" data-ui-key="btn_links" class="action-btn primary" onclick="openLinksModal()">🔗 روابط المعلمين</button>
+        </div>
+      </div>
+
+      <!-- Page / Section & Teacher Switcher -->
+      <div class="group-switcher" id="topGroupSwitcher">
+        <button id="grp-all" data-ui-key="grp_all" class="group-btn active" onclick="setGroupFilter('all')">الكل (23)</button>
+        <button id="grp-mahmoud" data-ui-key="grp_mahmoud" class="group-btn" onclick="setGroupFilter('mahmoud')">صفحة الشيخ محمود (18)</button>
+        <button id="grp-alaa" data-ui-key="grp_alaa" class="group-btn" onclick="setGroupFilter('alaa')">صفحة طلاب آلاء (5)</button>
+        <button id="grp-t-maha" data-ui-key="grp_maha" class="group-btn" onclick="setGroupFilter('t_maha')">صفحة أ. مها (2)</button>
+        <button id="grp-t-yara" data-ui-key="grp_yara" class="group-btn" onclick="setGroupFilter('t_yara')">صفحة أ. يارا (2)</button>
+        <button id="grp-t-iman" data-ui-key="grp_iman" class="group-btn" onclick="setGroupFilter('t_iman')">صفحة أ. إيمان (1)</button>
+      </div>
+
+      <!-- Date Navigator -->
+      <div class="date-nav-row" id="dateNavBar">
+        <div class="nav-arrows">
+          <button class="icon-btn" onclick="shiftDate(-1)" title="السابق">‹</button>
+          <button class="icon-btn" onclick="shiftDate(1)" title="التالي">›</button>
+        </div>
+        <div class="date-label" id="dateNavLabel">السبت 31 أكتوبر · بتوقيتك</div>
+      </div>
+
+      <!-- Main 6 Tabs -->
+      <div class="tabs-row" id="mainTabsRow">
+        <button id="tab-today" data-ui-key="tab_today" class="tab-btn active" onclick="switchTab('today')">📅 حلقات اليوم</button>
+        <button id="tab-teacher" data-ui-key="tab_teacher" class="tab-btn" onclick="switchTab('teacher')">👨‍🏫 صفحة المدرس (تقرير الحصة)</button>
+        <button id="tab-followup" data-ui-key="tab_followup" class="tab-btn" onclick="switchTab('followup')">📊 المتابعة النهائية</button>
+        <button id="tab-monthly" data-ui-key="tab_monthly" class="tab-btn" onclick="switchTab('monthly')">🗓️ العدّاد الشهري</button>
+        <button id="tab-students" data-ui-key="tab_students" class="tab-btn" onclick="switchTab('students')">👥 الطلاب (23)</button>
+        <button id="tab-finance" data-ui-key="tab_finance" class="tab-btn" onclick="switchTab('finance')">💰 الأسعار والإدارة</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" id="mainContainer"></main>
+
+  <!-- Floating Add Student Button -->
+  <button id="fabAddStudent" data-ui-key="fab_add" class="fab-btn" style="display:none;" onclick="openStudentModal(null)">+ طالب جديد</button>
+
+  <!-- Student Add/Edit Modal -->
+  <div id="studentSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeStudentModal()">
+    <div class="sheet" id="studentSheetContent"></div>
+  </div>
+
+  <!-- Session Report Modal (نهاية كل حصة للمدرس) -->
+  <div id="reportSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeReportModal()">
+    <div class="sheet" id="reportSheetContent"></div>
+  </div>
+
+  <!-- Teacher Direct Links Modal -->
+  <div id="linksSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeLinksModal()">
+    <div class="sheet" id="linksSheetContent"></div>
+  </div>
+
+  <!-- Admin Icon & UI Customizer Modal -->
+  <div id="iconEditSheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeIconEditModal()">
+    <div class="sheet" id="iconEditSheetContent"></div>
+  </div>
+
+  <!-- Copy Fallback Sheet -->
+  <div id="copySheetBackdrop" class="sheet-backdrop" onclick="if(event.target===this) closeCopyModal()">
+    <div class="sheet">
+      <div class="sheet-header">
+        <h3>نسخ النص</h3>
+        <button class="action-btn" onclick="closeCopyModal()">إغلاق</button>
+      </div>
+      <textarea id="copyFallbackTextarea" class="form-control" rows="6" readonly></textarea>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    // =========================================================================
+    // 1. TIME ZONES & LABELS (§3)
+    // =========================================================================
+    const TIME_ZONES = [
+      { id: 'Africa/Cairo', label: 'مصر' },
+      { id: 'Europe/Istanbul', label: 'تركيا' },
+      { id: 'Asia/Riyadh', label: 'السعودية' },
+      { id: 'Asia/Dubai', label: 'الإمارات' },
+      { id: 'Asia/Qatar', label: 'قطر' },
+      { id: 'Asia/Kuwait', label: 'الكويت' },
+      { id: 'Asia/Jerusalem', label: 'فلسطين / القدس' },
+      { id: 'Asia/Amman', label: 'الأردن' },
+      { id: 'Europe/Paris', label: 'فرنسا' },
+      { id: 'Europe/Berlin', label: 'ألمانيا' },
+      { id: 'Europe/Amsterdam', label: 'هولندا' },
+      { id: 'Europe/Brussels', label: 'بلجيكا' },
+      { id: 'Europe/Vienna', label: 'النمسا' },
+      { id: 'Europe/Stockholm', label: 'السويد' },
+      { id: 'Europe/Rome', label: 'إيطاليا' },
+      { id: 'Europe/London', label: 'بريطانيا' },
+      { id: 'America/New_York', label: 'أمريكا (الشرق)' },
+      { id: 'America/Chicago', label: 'أمريكا (الوسط / شيكاغو)' },
+      { id: 'America/Los_Angeles', label: 'أمريكا (الغرب)' },
+      { id: 'America/Toronto', label: 'كندا (تورنتو)' },
+      { id: 'Australia/Sydney', label: 'أستراليا (سيدني)' }
+    ];
+
+    const DAY_NAMES_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const CURRENCY_LABELS = { USD: 'دولار', SAR: 'ريال', TRY: 'ليرة', EUR: 'يورو', AED: 'درهم', EGP: 'جنيه' };
+
+    function getZoneLabel(tz) {
+      const found = TIME_ZONES.find(z => z.id === tz);
+      return found ? found.label : tz;
+    }
+
+    const VIEWER_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Istanbul';
+
+    function wallClockToInstant(dateStr, timeStr, sourceTz) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [hh, mm] = (timeStr || '00:00').split(':').map(Number);
+      let guessUtc = Date.UTC(y, m - 1, d, hh, mm, 0);
+      for (let i = 0; i < 3; i++) {
+        const parts = getPartsInZone(new Date(guessUtc), sourceTz);
+        const asUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, 0);
+        const targetAsUtc = Date.UTC(y, m - 1, d, hh, mm, 0);
+        const diff = targetAsUtc - asUtc;
+        if (diff === 0) break;
+        guessUtc += diff;
+      }
+      return new Date(guessUtc);
+    }
+
+    function getPartsInZone(instant, tz) {
+      const dtf = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+        weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      });
+      const parts = dtf.formatToParts(instant);
+      const map = {};
+      for (const p of parts) map[p.type] = p.value;
+      let hour = parseInt(map.hour, 10);
+      if (hour === 24) hour = 0;
+      const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return {
+        year: parseInt(map.year, 10), month: parseInt(map.month, 10), day: parseInt(map.day, 10),
+        hour, minute: parseInt(map.minute, 10), weekday: wdMap[map.weekday] ?? 0,
+        dateStr: `${map.year}-${map.month}-${map.day}`
+      };
+    }
+
+    function formatTimeAr12(instant, tz) {
+      const p = getPartsInZone(instant, tz);
+      const period = p.hour >= 12 ? 'م' : 'ص';
+      const h12 = p.hour % 12 === 0 ? 12 : p.hour % 12;
+      return `${h12}:${String(p.minute).padStart(2, '0')} ${period}`;
+    }
+
+    function formatWallTimeAr12(timeStr) {
+      const [hh, mm] = (timeStr || '00:00').split(':').map(Number);
+      const period = hh >= 12 ? 'م' : 'ص';
+      const h12 = hh % 12 === 0 ? 12 : hh % 12;
+      return `${h12}:${String(mm).padStart(2, '0')} ${period}`;
+    }
+
+    function addDaysToDateStr(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays, 12, 0, 0));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function getWeekdayOfDateStr(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d, 12, 0, 0)).getUTCDay();
+    }
+
+    function formatArabicFullDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+      return new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(dt);
+    }
+
+    function formatArabicMonthYear(dateStr) {
+      const [y, m] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, 1, 12, 0, 0));
+      return new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(dt);
+    }
+
+    function willOffsetChangeWithin14Days(dateStr, tz1, tz2) {
+      const instNow = wallClockToInstant(dateStr, '12:00', tz1);
+      const inst14 = wallClockToInstant(addDaysToDateStr(dateStr, 14), '12:00', tz1);
+      const diff1 = getZoneOffsetMinutes(instNow, tz1) - getZoneOffsetMinutes(instNow, tz2);
+      const diff2 = getZoneOffsetMinutes(inst14, tz1) - getZoneOffsetMinutes(inst14, tz2);
+      return diff1 !== diff2;
+    }
+
+    function getZoneOffsetMinutes(instant, tz) {
+      const p = getPartsInZone(instant, tz);
+      const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, 0);
+      return Math.round((asUtc - instant.getTime()) / 60000);
+    }
+
+    // =========================================================================
+    // 2. SEED DATA: 23 STUDENTS, 6 ATTENDANCE ROWS, EXCHANGE RATES, SESSION REPORTS
+    // =========================================================================
+    const INITIAL_STUDENTS = [
+      { id: "abdulilah", name: "عبد الإله", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Asia/Riyadh", schedule_tz: "Africa/Cairo", slots: [{ day: 0, time: "16:00", review: false }, { day: 1, time: "16:15", review: false }, { day: 2, time: "16:00", review: false }, { day: 3, time: "16:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/jnw-bccc-zea", fee: 400, currency: "SAR", fee_shared_with: "عبد المجيد", is_free: false, package_sessions: 16, done_before_cycle: 7, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "abdulmajid", name: "عبد المجيد", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Asia/Riyadh", schedule_tz: "Africa/Cairo", slots: [{ day: 0, time: "15:00", review: false }, { day: 1, time: "15:30", review: false }, { day: 2, time: "15:00", review: false }, { day: 3, time: "15:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/jnw-bccc-zea", fee: 400, currency: "SAR", fee_shared_with: "عبد الإله", is_free: false, package_sessions: 16, done_before_cycle: 7, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "ali-ahmadi", name: "الأستاذ علي الأحمدي", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "12:30", review: false }, { day: 0, time: "20:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/jqq-nqtj-tgc", fee: 1000, currency: "TRY", fee_shared_with: null, is_free: false, package_sessions: 8, done_before_cycle: 2, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "ali-badriya", name: "علي بدرية", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Asia/Jerusalem", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "15:15", review: false }, { day: 2, time: "15:15", review: false }], duration_min: 40, meet_link: "https://meet.google.com/bci-urqy-ajh", fee: 70, currency: "USD", fee_shared_with: "عصام", is_free: false, package_sessions: 8, done_before_cycle: 3, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "amer", name: "عامر", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 2, time: "18:00", review: false }, { day: 4, time: "16:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/uhy-kagi-gae", fee: 850, currency: "TRY", fee_shared_with: null, is_free: false, package_sessions: 8, done_before_cycle: 2, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "hamed", name: "حامد", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Asia/Dubai", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "09:00", review: false }, { day: 1, time: "18:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/hna-pqco-zav", fee: 300, currency: "SAR", fee_shared_with: "ناصر", is_free: false, package_sessions: 8, done_before_cycle: 2, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "iman", name: "إيمان", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 1, time: "11:00", review: false }, { day: 4, time: "11:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/kae-jrwq-bap", fee: 750, currency: "TRY", fee_shared_with: null, is_free: false, package_sessions: 8, done_before_cycle: 9, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "isam-badriya", name: "عصام بدرية", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Asia/Jerusalem", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "14:30", review: false }, { day: 2, time: "14:30", review: false }, { day: 4, time: "17:00", review: true }], duration_min: 40, meet_link: "https://meet.google.com/bci-urqy-ajh", fee: 70, currency: "USD", fee_shared_with: "علي", is_free: false, package_sessions: 12, done_before_cycle: 3, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "jannat", name: "جنات", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Paris", schedule_tz: "Africa/Cairo", slots: [{ day: 1, time: "13:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/yrf-pivb-cvh", fee: 90, currency: "EUR", fee_shared_with: "عثمان", is_free: false, package_sessions: 8, done_before_cycle: 6, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "lina", name: "لينا", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "10:00", review: false }, { day: 3, time: "17:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/jqq-nqtj-tgc", fee: 1500, currency: "TRY", fee_shared_with: "يوسف", is_free: false, package_sessions: 8, done_before_cycle: 2, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "misk", name: "مسك", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Africa/Cairo", schedule_tz: "Africa/Cairo", slots: [{ day: 2, time: "17:00", review: false }, { day: 4, time: "14:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/srq-robq-uvu", fee: null, currency: null, fee_shared_with: null, is_free: true, package_sessions: null, done_before_cycle: 0, cycle_start: null, cycle_start_at: null, notes: "ابنة بنت الشيخ – بدون رسوم", contact: null, active: true },
+      { id: "mohammed-basel", name: "محمد باسل", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Asia/Jerusalem", schedule_tz: "Africa/Cairo", slots: [{ day: 4, time: "15:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/jga-ejzw-qry", fee: 20, currency: "USD", fee_shared_with: null, is_free: false, package_sessions: 4, done_before_cycle: 0, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "mohammed", name: "محمد حسكل", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 0, time: "19:00", review: true }, { day: 2, time: "19:00", review: false }, { day: 4, time: "19:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/feg-xamc-fmc", fee: 1000, currency: "TRY", fee_shared_with: null, is_free: false, package_sessions: 12, done_before_cycle: 8, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "nasser", name: "ناصر", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Asia/Dubai", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "08:00", review: false }, { day: 1, time: "17:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/hna-pqco-zav", fee: 300, currency: "SAR", fee_shared_with: "حامد", is_free: false, package_sessions: 8, done_before_cycle: 2, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "omair", name: "عمير", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 1, time: "20:00", review: false }, { day: 3, time: "20:00", review: false }, { day: 4, time: "20:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/xaq-jxcs-ufa", fee: 1500, currency: "TRY", fee_shared_with: null, is_free: false, package_sessions: 12, done_before_cycle: 3, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "othman", name: "عثمان", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Paris", schedule_tz: "Africa/Cairo", slots: [{ day: 1, time: "12:00", review: false }, { day: 4, time: "12:00", review: true }], duration_min: 40, meet_link: "https://meet.google.com/yrf-pivb-cvh", fee: 90, currency: "EUR", fee_shared_with: "جنات", is_free: false, package_sessions: 12, done_before_cycle: 7, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "taim", name: "تيم", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "19:00", review: false }, { day: 1, time: "19:00", review: false }, { day: 4, time: "18:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/cvt-cxob-qdk", fee: 2000, currency: "TRY", fee_shared_with: null, is_free: false, package_sessions: 12, done_before_cycle: 7, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "yusuf", name: "يوسف", teacher: "الشيخ محمود", teacher_key: "mahmoud", group_tag: "mahmoud", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "11:00", review: false }, { day: 3, time: "18:00", review: false }], duration_min: 40, meet_link: "https://meet.google.com/jqq-nqtj-tgc", fee: 1500, currency: "TRY", fee_shared_with: "لينا", is_free: false, package_sessions: 8, done_before_cycle: 2, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: null, contact: null, active: true },
+      { id: "nawara", name: "نوارة (تابعة لآلاء)", teacher: "أ. مها (تابعة لآلاء)", teacher_key: "maha", group_tag: "alaa", student_tz: "Asia/Riyadh", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "17:30", review: false }, { day: 1, time: "17:30", review: false }, { day: 2, time: "17:00", review: false }, { day: 3, time: "16:00", review: false }, { day: 4, time: "14:30", review: false }], duration_min: 30, meet_link: null, fee: 150, currency: "SAR", fee_shared_with: null, is_free: false, package_sessions: 4, done_before_cycle: 1, cycle_start: "2026-11-01", cycle_start_at: "2026-11-01T08:56:00Z", notes: "تابعة لآلاء · ولي الأمر: منصور محمد (الأم) · المنصة: Google Meet · دفعت اليوم 2026-11-01 (150 ريال / 4 حلقات) · الحلقة القادمة رقم 1", contact: "+966555140010", active: true },
+      { id: "tamara", name: "تمارا (تابعة لآلاء)", teacher: "أ. مها (تابعة لآلاء)", teacher_key: "maha", group_tag: "alaa", student_tz: "Asia/Riyadh", schedule_tz: "Africa/Cairo", slots: [{ day: 1, time: "16:30", review: false }, { day: 2, time: "16:00", review: false }, { day: 3, time: "16:30", review: false }, { day: 4, time: "16:30", review: false }], duration_min: 40, meet_link: null, fee: 250, currency: "SAR", fee_shared_with: null, is_free: false, package_sessions: 16, done_before_cycle: 8, cycle_start: "2026-11-01", cycle_start_at: "2026-11-01T08:56:00Z", notes: "تابعة لآلاء · ولي الأمر: Maymunah Ali (الأم) · المنصة: Google Meet · الحصة القادمة رقم 8 · التجديد القادم: 2026-11-13 · نشطة", contact: "+966530270137", active: true },
+      { id: "latifa", name: "لطيفة (تابعة لآلاء)", teacher: "أ. يارا (تابعة لآلاء)", teacher_key: "yara", group_tag: "alaa", student_tz: "Asia/Dubai", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "18:00", review: false }, { day: 1, time: "18:00", review: false }], duration_min: 40, meet_link: null, fee: 150, currency: "AED", fee_shared_with: "أخويها (من 450 درهم)", is_free: false, package_sessions: 8, done_before_cycle: 7, cycle_start: "2026-11-01", cycle_start_at: "2026-11-01T08:56:00Z", notes: "تابعة لآلاء · ولي الأمر: Noura Alshkeili (الأم) · المنصة: Zoom · نصيبها من 450 درهم تشمل أخويها · الحلقة القادمة رقم 7 · التجديد القادم: 2026-11-17 · نشطة", contact: "+971505929994", active: true },
+      { id: "adam", name: "آدم (تابع لآلاء)", teacher: "أ. يارا (تابعة لآلاء)", teacher_key: "yara", group_tag: "alaa", student_tz: "Europe/Istanbul", schedule_tz: "Africa/Cairo", slots: [{ day: 1, time: "15:00", review: false }, { day: 5, time: "15:00", review: false }], duration_min: 30, meet_link: null, fee: 800, currency: "TRY", fee_shared_with: null, is_free: false, package_sessions: 8, done_before_cycle: 0, cycle_start: "2026-10-31", cycle_start_at: "2026-10-31T00:00:00Z", notes: "تابع لآلاء · ولي الأمر: Muhammed Nur Elturşan (الأم) · المنصة: Google Meet · التجديد القادم: 2026-11-12 · متوقف حتى 2 نوفمبر", contact: "+905441782666", active: true },
+      { id: "sama", name: "سما (تابعة لآلاء)", teacher: "أ. إيمان (تابعة لآلاء)", teacher_key: "iman", group_tag: "alaa", student_tz: "America/Chicago", schedule_tz: "Africa/Cairo", slots: [{ day: 6, time: "18:00", review: false }, { day: 0, time: "18:00", review: false }], duration_min: 40, meet_link: null, fee: 150, currency: "USD", fee_shared_with: null, is_free: false, package_sessions: 20, done_before_cycle: 15, cycle_start: "2026-11-01", cycle_start_at: "2026-11-01T08:56:00Z", notes: "تابعة لآلاء · ولي الأمر: Mohammad Abughazaleh (الأم) · المنصة: Zoom · الحلقة القادمة رقم 15 · التجديد القادم حلقتان أسبوعيًا (85 دولار)", contact: "+12248302678", active: true }
+    ];
+
+    const INITIAL_ATTENDANCE = [
+      { student_id: "abdulmajid", date: "2026-10-21", status: "present", recorded_at: "2026-10-21T16:00:00Z" },
+      { student_id: "abdulilah", date: "2026-10-21", status: "present", recorded_at: "2026-10-21T17:00:00Z" },
+      { student_id: "amer", date: "2026-10-22", status: "present", recorded_at: "2026-10-22T17:00:00Z" },
+      { student_id: "iman", date: "2026-10-22", status: "present", recorded_at: "2026-10-22T12:00:00Z" },
+      { student_id: "othman", date: "2026-10-22", status: "present", recorded_at: "2026-10-22T13:00:00Z" },
+      { student_id: "hamed", date: "2026-10-31", status: "absent", recorded_at: "2026-10-31T10:00:00Z" }
+    ];
+
+    const INITIAL_RATES = {
+      USD: 56.09,
+      SAR: 14.96,
+      AED: 15.27,
+      EUR: 60.85,
+      TRY: 1.64,
+      EGP: 1
+    };
+
+    // =========================================================================
+    // 3. STATE & LIVE SERVER SYNC + ADMIN UNIVERSAL ICON EDITOR
+    // =========================================================================
+    const STORAGE_KEY = 'rattel_daftar_v5_state';
+    const INITIAL_PAYMENTS = [
+      { id: 'pay_nawara_20261101', student_id: 'nawara', paid_on: '2026-11-01', amount: 150, currency: 'SAR', sessions_used_before: 0, created_at: '2026-11-01T08:56:00Z' }
+    ];
+    const DEFAULT_TEACHER_ROOMS = {
+      mahmoud: { label: 'المعلم محمود عثمان', url: 'https://meet.google.com/qzq-reyr-vny' },
+      maha: { label: 'المعلمة مها', url: 'https://meet.google.com/gzb-voyp-mah' },
+      iman: { label: 'المعلمة إيمان', url: 'https://meet.google.com/okq-enfe-dst' },
+      yara: { label: 'المعلمة يارا', url: 'https://meet.google.com/xxv-vyfk-tws' }
+    };
+
+    const DEFAULT_UI_ELEMENTS = {
+      logo: { label: 'شعار الأكاديمية (رابط الصورة)', defaultVal: '/__l5e/assets-v1/7ed5f15d-4bf9-4b85-91cb-8bbe3763c1f0/rattel-logo.jpg', isImg: true },
+      main_title: { label: 'العنوان الرئيسي للمنصة', defaultVal: 'منصة دفتر حضور ومتابعة رتّل' },
+      btn_today: { label: 'زر اليوم', defaultVal: 'اليوم' },
+      btn_links: { label: 'زر روابط المعلمين', defaultVal: '🔗 روابط المعلمين' },
+      grp_all: { label: 'أيقونة/عنوان قسم الكل', defaultVal: 'الكل' },
+      grp_mahmoud: { label: 'أيقونة/عنوان قسم الشيخ محمود', defaultVal: 'الشيخ محمود' },
+      grp_alaa: { label: 'أيقونة/عنوان قسم طلاب آلاء', defaultVal: 'طلاب آلاء' },
+      grp_maha: { label: 'أيقونة/عنوان صفحة أ. مها', defaultVal: 'صفحة أ. مها' },
+      grp_yara: { label: 'أيقونة/عنوان صفحة أ. يارا', defaultVal: 'صفحة أ. يارا' },
+      grp_iman: { label: 'أيقونة/عنوان صفحة أ. إيمان', defaultVal: 'صفحة أ. إيمان' },
+      tab_today: { label: 'تبويب حلقات اليوم', defaultVal: '📅 حلقات اليوم' },
+      tab_teacher: { label: 'تبويب صفحة المدرس', defaultVal: '👨‍🏫 صفحة المدرس (تقرير الحصة)' },
+      tab_followup: { label: 'تبويب المتابعة النهائية', defaultVal: '📊 المتابعة النهائية' },
+      tab_monthly: { label: 'تبويب العدّاد الشهري', defaultVal: '🗓️ العدّاد الشهري' },
+      tab_students: { label: 'تبويب الطلاب', defaultVal: '👥 الطلاب' },
+      tab_finance: { label: 'تبويب الأسعار والإدارة', defaultVal: '💰 الأسعار والإدارة' },
+      fab_add: { label: 'الزر العائم لإضافة طالب', defaultVal: '+ طالب جديد' },
+      btn_present: { label: 'أيقونة/زر حضر', defaultVal: 'حضر' },
+      btn_late: { label: 'أيقونة/زر تأخر', defaultVal: 'تأخر' },
+      btn_absent: { label: 'أيقونة/زر غاب', defaultVal: 'غاب' },
+      btn_excused: { label: 'أيقونة/زر اعتذر', defaultVal: 'اعتذر' },
+      btn_report: { label: 'أيقونة/زر تقرير نهاية الحصة', defaultVal: '✍️ تسجيل تقرير نهاية الحصة' },
+      btn_reminder: { label: 'أيقونة/زر نسخ التذكير', defaultVal: '📋 نسخ التذكير' },
+      btn_meet: { label: 'أيقونة/زر دخول الحلقة', defaultVal: '🎥 دخول الحلقة' },
+      btn_copy_link: { label: 'أيقونة/زر نسخ الرابط', defaultVal: '🔗 نسخ الرابط' },
+      btn_whatsapp: { label: 'أيقونة/زر واتساب', defaultVal: '💬 واتساب' },
+      btn_edit_student: { label: 'أيقونة/زر تعديل الطالب', defaultVal: '✏️ تعديل' },
+      btn_pay_received: { label: 'أيقونة/زر استلام الدفع', defaultVal: 'تم استلام الدفع' }
+    };
+
+    const ICON_PICKER_LIST = [
+      '📅','👨‍🏫','👩‍🏫','📊','🗓️','👥','💰','🕌','📖','🌟',
+      '✅','⏰','❌','🌿','✍️','📋','🎥','🔗','💬','👑',
+      '👩‍💼','✏️','🗑️','💱','🔔','📌','🔁','🎓','💎','🤍',
+      '🚀','⚙️','🏠','📞','🌍','🏅','✨','🎯','💡','🌺'
+    ];
+
+    function getTeacherRooms() {
+      return (state && state.teacherRooms) ? { ...DEFAULT_TEACHER_ROOMS, ...state.teacherRooms } : DEFAULT_TEACHER_ROOMS;
+    }
+
+    function fillTeacherRooms(st) {
+      const rooms = (st && st.teacherRooms) ? { ...DEFAULT_TEACHER_ROOMS, ...st.teacherRooms } : DEFAULT_TEACHER_ROOMS;
+      (st.students || []).forEach(s => {
+        if (!s.meet_link && rooms[s.teacher_key]) s.meet_link = rooms[s.teacher_key].url;
+      });
+      return st;
+    }
+
+    let state = loadState();
+    let currentTab = 'today';
+    let currentGroupFilter = 'all';
+    let currentDateStr = getPartsInZone(new Date(), VIEWER_TZ).dateStr;
+    let pendingPaymentConfirmId = null;
+    let pendingDeleteConfirmId = null;
+    let lockedTeacherMode = null;
+    let adminEditMode = false;
+
+    function isAdmin() {
+      if (lockedTeacherMode) return false;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('role') === 'alaa') return false;
+      if (ME && ME.role && ME.role !== 'admin') return false;
+      return true;
+    }
+
+    function uiText(key) {
+      const custom = state.customUI && state.customUI[key];
+      if (custom !== undefined && custom !== null && String(custom).trim() !== '') return custom;
+      return DEFAULT_UI_ELEMENTS[key] ? DEFAULT_UI_ELEMENTS[key].defaultVal : key;
+    }
+
+    function applyCustomUI() {
+      const logoImg = document.getElementById('brandLogoImg');
+      if (logoImg && state.customUI && state.customUI.logo) {
+        logoImg.src = state.customUI.logo;
+      }
+      if (!lockedTeacherMode && (!ME || ME.role === 'admin')) {
+        const titleEl = document.getElementById('pageMainTitle');
+        if (titleEl) titleEl.textContent = uiText('main_title');
+      }
+      const btnToday = document.getElementById('btnTodayTop');
+      if (btnToday) btnToday.textContent = uiText('btn_today');
+      const btnLinks = document.getElementById('btnLinksTop');
+      if (btnLinks) btnLinks.textContent = uiText('btn_links');
+      const fabAdd = document.getElementById('fabAddStudent');
+      if (fabAdd) fabAdd.textContent = uiText('fab_add');
+
+      const tabKeys = ['today', 'teacher', 'followup', 'monthly', 'finance'];
+      tabKeys.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.textContent = uiText('tab_' + t);
+      });
+      const allActiveLen = (state.students || []).filter(s => s.active).length;
+      const tabStud = document.getElementById('tab-students');
+      if (tabStud) tabStud.textContent = `${uiText('tab_students')} (${allActiveLen})`;
+
+      const editBtn = document.getElementById('btnAdminEditMode');
+      if (editBtn) editBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && parsed.students.length >= 1) {
+            if (!parsed.rates) parsed.rates = { ...INITIAL_RATES };
+            if (!parsed.reports) parsed.reports = [];
+            if (!parsed.customUI) parsed.customUI = {};
+            if (!parsed.teacherRooms) parsed.teacherRooms = { ...DEFAULT_TEACHER_ROOMS };
+            return fillTeacherRooms(parsed);
+          }
+        }
+      } catch (e) {}
+      const initial = fillTeacherRooms({
+        supervisorName: 'أم شهاب',
+        adminEmail: 'rattelquran476@gmail.com',
+        students: JSON.parse(JSON.stringify(INITIAL_STUDENTS)),
+        attendance: JSON.parse(JSON.stringify(INITIAL_ATTENDANCE)),
+        payments: JSON.parse(JSON.stringify(INITIAL_PAYMENTS)),
+        reports: [],
+        rates: { ...INITIAL_RATES },
+        customUI: {},
+        teacherRooms: { ...DEFAULT_TEACHER_ROOMS }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    // ===== التخزين المشترك: الصفحة الأم ترسل مفتاح الدخول =====
+    let AUTH_TOKEN = null;
+    let ME = null;
+    let serverLoaded = false;
+    window.addEventListener('message', (ev) => {
+      if (ev.origin !== window.location.origin) return;
+      if (ev.data && ev.data.type === 'rattel-auth') {
+        const first = !AUTH_TOKEN;
+        AUTH_TOKEN = ev.data.token;
+        if (first) syncFromServer();
+      }
+    });
+
+    function applyRole(me) {
+      if (!me || (ME && ME.role === me.role && ME.teacher_key === me.teacher_key)) { ME = me; return; }
+      ME = me;
+      if (me.role === 'teacher') {
+        const names = { mahmoud: 'الشيخ محمود', maha: 'أ. مها', yara: 'أ. يارا', iman: 'أ. إيمان' };
+        const nm = me.name || names[me.teacher_key] || '';
+        currentGroupFilter = 'all';
+        currentTab = 'teacher';
+        document.getElementById('pageMainTitle').textContent = `صفحة المدرس: ${nm}`;
+        document.getElementById('roleBadgeText').innerHTML = `المعلم: <strong>${nm}</strong> — تسجيل الحضور وتقارير نهاية الحصة`;
+        document.getElementById('topGroupSwitcher').style.display = 'none';
+        document.getElementById('tab-finance').style.display = 'none';
+        document.querySelectorAll('[onclick="openLinksModal()"]').forEach(b => b.style.display = 'none');
+        const eb = document.getElementById('btnAdminEditMode');
+        if (eb) eb.style.display = 'none';
+      } else if (me.role === 'supervisor') {
+        currentGroupFilter = 'all';
+        document.getElementById('pageMainTitle').textContent = 'دفتر حضور رتّل – قسم المشرفة آلاء';
+        document.getElementById('roleBadgeText').innerHTML = `المشرفة: <strong>${me.name || 'آلاء'}</strong>`;
+        document.getElementById('topGroupSwitcher').style.display = 'none';
+        document.querySelectorAll('[onclick="openLinksModal()"]').forEach(b => b.style.display = 'none');
+        const eb = document.getElementById('btnAdminEditMode');
+        if (eb) eb.style.display = 'none';
+      }
+    }
+
+    async function syncFromServer() {
+      if (!AUTH_TOKEN) return;
+      try {
+        const res = await fetch('/api/public/state', { headers: { Authorization: 'Bearer ' + AUTH_TOKEN } });
+        if (res.ok) {
+          const srv = await res.json();
+          if (srv && srv.state && Array.isArray(srv.state.students)) {
+            applyRole(srv.me);
+            state = fillTeacherRooms(srv.state);
+            if (!state.reports) state.reports = [];
+            if (!state.payments) state.payments = [];
+            if (!state.rates) state.rates = { ...INITIAL_RATES };
+            if (!state.customUI) state.customUI = {};
+            if (!state.teacherRooms) state.teacherRooms = { ...DEFAULT_TEACHER_ROOMS };
+            serverLoaded = true;
+            document.body.style.visibility = 'visible';
+            render();
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateGroupCounts();
+      if (!AUTH_TOKEN) {
+        // Also try local dev server if running outside iframe
+        try {
+          await fetch('/api/state', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+        } catch (e) {}
+        return;
+      }
+      if (!serverLoaded) { showToast('لم يتم الاتصال بعد، حاول بعد لحظات'); return; }
+      try {
+        const res = await fetch('/api/public/state', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + AUTH_TOKEN },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) showToast('تعذّر الحفظ، تحقق من الاتصال');
+      } catch (e) { showToast('تعذّر الحفظ، تحقق من الاتصال'); }
+    }
+
+    // Check URL query parameters for dedicated Teacher Page mode (?teacher=mahmoud|maha|yara|iman)
+    function checkUrlMode() {
+      const params = new URLSearchParams(window.location.search);
+      const t = params.get('teacher');
+      const role = params.get('role');
+      if (t) {
+        lockedTeacherMode = t;
+        const mapFilter = { mahmoud: 'mahmoud', maha: 't_maha', yara: 't_yara', iman: 't_iman' };
+        const mapNames = {
+          mahmoud: 'الشيخ محمود',
+          maha: 'أ. مها (قسم آلاء)',
+          yara: 'أ. يارا (قسم آلاء)',
+          iman: 'أ. إيمان (قسم آلاء)'
+        };
+        currentGroupFilter = mapFilter[t] || 'all';
+        currentTab = 'teacher';
+        document.getElementById('pageMainTitle').textContent = `صفحة المدرس: ${mapNames[t] || t}`;
+        document.getElementById('roleBadgeText').innerHTML = `المعلم: <strong>${mapNames[t] || t}</strong> — تسجيل الحضور وتقارير نهاية الحصة`;
+        document.getElementById('topGroupSwitcher').style.display = 'none';
+        document.getElementById('tab-finance').style.display = 'none';
+        const eb = document.getElementById('btnAdminEditMode');
+        if (eb) eb.style.display = 'none';
+      } else if (role === 'alaa') {
+        setGroupFilter('alaa');
+        document.getElementById('pageMainTitle').textContent = 'دفتر حضور رتّل – قسم المشرفة آلاء';
+        const eb = document.getElementById('btnAdminEditMode');
+        if (eb) eb.style.display = 'none';
+      }
+    }
+
+    function getFilteredStudents() {
+      return state.students.filter(s => {
+        if (!s.active) return false;
+        if (currentGroupFilter === 'mahmoud') return s.group_tag !== 'alaa';
+        if (currentGroupFilter === 'alaa') return s.group_tag === 'alaa';
+        if (currentGroupFilter === 't_maha') return s.teacher_key === 'maha' || (s.teacher && s.teacher.includes('مها'));
+        if (currentGroupFilter === 't_yara') return s.teacher_key === 'yara' || (s.teacher && s.teacher.includes('يارا'));
+        if (currentGroupFilter === 't_iman') return s.teacher_key === 'iman' || (s.teacher && s.teacher.includes('إيمان'));
+        return true;
+      });
+    }
+
+    function updateGroupCounts() {
+      const allActive = state.students.filter(s => s.active);
+      const mahmoudCount = allActive.filter(s => s.group_tag !== 'alaa').length;
+      const alaaCount = allActive.filter(s => s.group_tag === 'alaa').length;
+      const mahaCount = allActive.filter(s => s.teacher_key === 'maha' || (s.teacher && s.teacher.includes('مها'))).length;
+      const yaraCount = allActive.filter(s => s.teacher_key === 'yara' || (s.teacher && s.teacher.includes('يارا'))).length;
+      const imanCount = allActive.filter(s => s.teacher_key === 'iman' || (s.teacher && s.teacher.includes('إيمان'))).length;
+
+      document.getElementById('grp-all').textContent = `${uiText('grp_all')} (${allActive.length})`;
+      document.getElementById('grp-mahmoud').textContent = `${uiText('grp_mahmoud')} (${mahmoudCount})`;
+      document.getElementById('grp-alaa').textContent = `${uiText('grp_alaa')} (${alaaCount})`;
+      document.getElementById('grp-t-maha').textContent = `${uiText('grp_maha')} (${mahaCount})`;
+      document.getElementById('grp-t-yara').textContent = `${uiText('grp_yara')} (${yaraCount})`;
+      document.getElementById('grp-t-iman').textContent = `${uiText('grp_iman')} (${imanCount})`;
+      applyCustomUI();
+    }
+
+    function setGroupFilter(filter) {
+      currentGroupFilter = filter;
+      ['all', 'mahmoud', 'alaa', 't-maha', 't-yara', 't-iman'].forEach(k => {
+        const el = document.getElementById('grp-' + k);
+        if (el) el.className = 'group-btn';
+      });
+      const mapId = { all: 'grp-all', mahmoud: 'grp-mahmoud', alaa: 'grp-alaa', t_maha: 'grp-t-maha', t_yara: 'grp-t-yara', t_iman: 'grp-t-iman' };
+      const target = document.getElementById(mapId[filter]);
+      if (target) {
+        target.className = 'group-btn ' + (filter === 'alaa' ? 'alaa-active' : filter.startsWith('t_') ? 'teacher-active' : 'active');
+      }
+      render();
+    }
+
+    // =========================================================================
+    // 4. PACKAGE & SESSIONS LOGIC
+    // =========================================================================
+    function computePackageStats(student) {
+      if (student.is_free) {
+        return { isFree: true, used: 0, q: 0, left: 999, chipClass: 'chip-teal', chipText: 'بدون رسوم' };
+      }
+      const q = student.package_sessions || 8;
+      const cycleStart = student.cycle_start || '2026-10-31';
+      const cycleStartAt = student.cycle_start_at ? new Date(student.cycle_start_at).getTime() : 0;
+
+      const counted = state.attendance.filter(a => {
+        if (a.student_id !== student.id) return false;
+        if (!['present', 'late', 'absent'].includes(a.status)) return false;
+        if (a.date > cycleStart) return true;
+        if (a.date === cycleStart) {
+          const recAt = a.recorded_at ? new Date(a.recorded_at).getTime() : Date.now();
+          return recAt >= cycleStartAt;
+        }
+        return false;
+      }).length;
+
+      const used = (student.done_before_cycle || 0) + counted;
+      const left = q - used;
+
+      if (left <= 0) return { isFree: false, used, q, left, chipClass: 'chip-red', chipText: `انتهت الباقة (${used} من ${q}) – حان التجديد` };
+      if (left <= 2) return { isFree: false, used, q, left, chipClass: 'chip-gold', chipText: `الحلقة ${used} من ${q} (باقٍ ${left} للتجديد)` };
+      return { isFree: false, used, q, left, chipClass: 'chip-teal', chipText: `الحلقة ${used} من ${q}` };
+    }
+
+    function getSessionsForViewerDay(dateStr, studentsList) {
+      const results = [];
+      for (const student of studentsList) {
+        const schedTz = student.schedule_tz || 'Africa/Cairo';
+        for (const slot of (student.slots || [])) {
+          for (const k of [-1, 0, 1]) {
+            const candidateDate = addDaysToDateStr(dateStr, k);
+            const wd = getWeekdayOfDateStr(candidateDate);
+            if (wd === Number(slot.day)) {
+              const instant = wallClockToInstant(candidateDate, slot.time, schedTz);
+              const viewerParts = getPartsInZone(instant, VIEWER_TZ);
+              if (viewerParts.dateStr === dateStr) {
+                results.push({
+                  student, slot, instant, viewerParts,
+                  teacherParts: getPartsInZone(instant, schedTz),
+                  studentParts: getPartsInZone(instant, student.student_tz || 'Europe/Istanbul')
+                });
+              }
+            }
+          }
+        }
+      }
+      results.sort((a, b) => a.instant.getTime() - b.instant.getTime());
+      return results;
+    }
+
+    function getAttendanceRecord(studentId, dateStr) {
+      return state.attendance.find(a => a.student_id === studentId && a.date === dateStr) || null;
+    }
+
+    function getSessionReport(studentId, dateStr) {
+      return (state.reports || []).find(r => r.student_id === studentId && r.date === dateStr) || null;
+    }
+
+    function toggleAttendance(studentId, dateStr, status) {
+      const existingIdx = state.attendance.findIndex(a => a.student_id === studentId && a.date === dateStr);
+      const student = state.students.find(s => s.id === studentId);
+      const statusAr = { present: 'حضر', late: 'تأخر', absent: 'غاب', excused: 'اعتذر' }[status];
+
+      if (existingIdx >= 0 && state.attendance[existingIdx].status === status) {
+        state.attendance.splice(existingIdx, 1);
+        saveState();
+        showToast('أُلغي التسجيل');
+      } else {
+        const rec = { student_id: studentId, date: dateStr, status, recorded_at: new Date().toISOString() };
+        if (existingIdx >= 0) state.attendance[existingIdx] = rec;
+        else state.attendance.push(rec);
+        saveState();
+        showToast(`${student ? student.name : ''}: ${statusAr}`);
+      }
+      render();
+    }
+
+    // =========================================================================
+    // 5. TEACHER END-OF-SESSION REPORT MODAL (نهاية كل حصة)
+    // =========================================================================
+    function openReportModal(studentId, dateStr) {
+      const student = state.students.find(s => s.id === studentId);
+      if (!student) return;
+      const existing = getSessionReport(studentId, dateStr) || {
+        new_hifz: '', hifz_grade: 'ممتاز 🌟',
+        revision: '', rev_grade: 'ممتاز 🌟',
+        next_hw: '', notes: ''
+      };
+      const att = getAttendanceRecord(studentId, dateStr);
+      const curStatus = att ? att.status : 'present';
+
+      const sheet = document.getElementById('reportSheetContent');
+      sheet.innerHTML = `
+        <div class="sheet-header">
+          <div>
+            <h3>✍️ تقرير نهاية الحصة – ${student.name}</h3>
+            <div class="meta-line">${formatArabicFullDate(dateStr)} · المعلم: ${student.teacher || 'غير محدد'}</div>
+          </div>
+          <button class="action-btn" onclick="closeReportModal()">إغلاق ✕</button>
+        </div>
+
+        <div class="form-group">
+          <label>حالة حضور الطالب في هذه الحصة</label>
+          <select id="rep_status" class="form-control">
+            <option value="present" ${curStatus === 'present' ? 'selected' : ''}>✅ حضر في الموعد</option>
+            <option value="late" ${curStatus === 'late' ? 'selected' : ''}>⏰ تأخر</option>
+            <option value="absent" ${curStatus === 'absent' ? 'selected' : ''}>❌ غاب (تُخصم من الباقة)</option>
+            <option value="excused" ${curStatus === 'excused' ? 'selected' : ''}>🌿 اعتذر مسبقًا (لا تُخصم)</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>📖 الحفظ الجديد (تسميع اليوم)</label>
+            <input id="rep_hifz" class="form-control" value="${existing.new_hifz || ''}" placeholder="مثال: سورة الملك (1 - 15)">
+          </div>
+          <div class="form-group">
+            <label>تقييم الحفظ</label>
+            <select id="rep_hifz_grade" class="form-control">
+              ${['ممتاز 🌟', 'جيد جدًا 👍', 'جيد 👌', 'يحتاج إعادة 🔄', 'لم يُسمّع'].map(g => `<option value="${g}" ${existing.hifz_grade === g ? 'selected' : ''}>${g}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>🔁 المراجعة (الماضي)</label>
+            <input id="rep_rev" class="form-control" value="${existing.revision || ''}" placeholder="مثال: سورة القلم كاملة">
+          </div>
+          <div class="form-group">
+            <label>تقييم المراجعة</label>
+            <select id="rep_rev_grade" class="form-control">
+              ${['ممتاز 🌟', 'جيد جدًا 👍', 'جيد 👌', 'يحتاج تثبيت 🔄', 'لم يراجع'].map(g => `<option value="${g}" ${existing.rev_grade === g ? 'selected' : ''}>${g}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>📌 الواجب القادم (للحصة القادمة)</label>
+          <input id="rep_hw" class="form-control" value="${existing.next_hw || ''}" placeholder="مثال: حفظ سورة الملك (16 - 30) + مراجعة الحاقة">
+        </div>
+
+        <div class="form-group">
+          <label>💬 ملاحظات المدرس للمشرفة وولي الأمر</label>
+          <input id="rep_notes" class="form-control" value="${existing.notes || ''}" placeholder="مثال: ما شاء الله تلاوته متقنة اليوم وأحكام التجويد ممتازة">
+        </div>
+
+        <button class="full-btn" onclick="saveSessionReport('${student.id}', '${dateStr}', false)">💾 حفظ تقرير الحصة والحضور</button>
+        <button class="action-btn whatsapp" style="width:100%; justify-content:center; min-height:44px;" onclick="saveSessionReport('${student.id}', '${dateStr}', true)">📲 حفظ ونسخ تقرير الحصة لولي الأمر (واتساب)</button>
+      `;
+      document.getElementById('reportSheetBackdrop').classList.add('open');
+    }
+
+    function closeReportModal() {
+      document.getElementById('reportSheetBackdrop').classList.remove('open');
+    }
+
+    function saveSessionReport(studentId, dateStr, alsoCopyParentMsg) {
+      const student = state.students.find(s => s.id === studentId);
+      if (!student) return;
+      const status = document.getElementById('rep_status').value;
+
+      // Update attendance automatically
+      const attIdx = state.attendance.findIndex(a => a.student_id === studentId && a.date === dateStr);
+      const attRec = { student_id: studentId, date: dateStr, status, recorded_at: new Date().toISOString() };
+      if (attIdx >= 0) state.attendance[attIdx] = attRec;
+      else state.attendance.push(attRec);
+
+      // Save report
+      if (!state.reports) state.reports = [];
+      const repIdx = state.reports.findIndex(r => r.student_id === studentId && r.date === dateStr);
+      const reportObj = {
+        id: 'rep_' + Date.now(),
+        student_id: studentId,
+        student_name: student.name,
+        teacher: student.teacher || 'الشيخ محمود',
+        group_tag: student.group_tag || 'mahmoud',
+        date: dateStr,
+        status,
+        new_hifz: document.getElementById('rep_hifz').value.trim(),
+        hifz_grade: document.getElementById('rep_hifz_grade').value,
+        revision: document.getElementById('rep_rev').value.trim(),
+        rev_grade: document.getElementById('rep_rev_grade').value,
+        next_hw: document.getElementById('rep_hw').value.trim(),
+        notes: document.getElementById('rep_notes').value.trim(),
+        updated_at: new Date().toISOString()
+      };
+      if (repIdx >= 0) state.reports[repIdx] = reportObj;
+      else state.reports.unshift(reportObj);
+
+      saveState();
+      closeReportModal();
+      render();
+
+      if (alsoCopyParentMsg) {
+        const msg = buildParentReportMessage(student, reportObj);
+        copyTextSafe(msg, 'تم حفظ التقرير ونسخ رسالة ولي الأمر');
+      } else {
+        showToast('تم حفظ تقرير نهاية الحصة بنجاح ✅');
+      }
+    }
+
+    const BRAND_HEADER = '📖 *أكاديمية رتّل للقرآن الكريم*\n━━━━━━━━━━━━';
+    function buildParentReportMessage(student, rep) {
+      const statusMap = { present: 'حضر ✅', late: 'حضر متأخرًا ⏰', absent: 'غاب ❌', excused: 'اعتذر مسبقًا 🌿' };
+      return [
+        BRAND_HEADER,
+        `السلام عليكم ورحمة الله وبركاته 🌿`,
+        `تقرير حلقة القرآن اليوم للطالب/ة: *${student.name}*`,
+        `📅 التاريخ: ${formatArabicFullDate(rep.date)}`,
+        `👨‍🏫 المعلم: ${rep.teacher}`,
+        `📌 الحضور: ${statusMap[rep.status] || rep.status}`,
+        rep.new_hifz ? `📖 الحفظ الجديد: ${rep.new_hifz} (${rep.hifz_grade})` : '',
+        rep.revision ? `🔁 المراجعة: ${rep.revision} (${rep.rev_grade})` : '',
+        rep.next_hw ? `📝 الواجب القادم: ${rep.next_hw}` : '',
+        rep.notes ? `💬 ملاحظات المعلم: ${rep.notes}` : '',
+        `بارك الله فيكم وجعله من أهل القرآن 🤍`
+      ].filter(Boolean).join('\n');
+    }
+
+    // =========================================================================
+    // 6. REMINDER & SUMMARY COPY (§6)
+    // =========================================================================
+    function buildReminderText(session) {
+      const { student, slot, instant, studentParts } = session;
+      const studentTz = student.student_tz || 'Europe/Istanbul';
+      const timeInStudentTz = formatTimeAr12(instant, studentTz);
+      const country = getZoneLabel(studentTz);
+      const weekdayAr = DAY_NAMES_AR[studentParts.weekday];
+      const reviewPrefix = slot.review ? 'مراجعة لـ' : '';
+      const todayWord = (studentParts.dateStr === getPartsInZone(new Date(), studentTz).dateStr) ? 'اليوم ' : '';
+      const teacherPhrase = student.teacher ? ` مع المعلم ${student.teacher}` : '';
+      const meetLine = student.meet_link ? `\nرابط الدخول: ${student.meet_link}` : '';
+
+      return `${BRAND_HEADER}\nالسلام عليكم ورحمة الله 🌿\nتذكير بحلقة ${reviewPrefix}${student.name} ${todayWord}${weekdayAr} الساعة ${timeInStudentTz} بتوقيت ${country}${teacherPhrase} بإذن الله.${meetLine}\nنسأل الله أن يبارك فيه 🤍`;
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || 'تم النسخ');
+        }).catch(() => openCopyFallback(text));
+      } else {
+        openCopyFallback(text);
+      }
+    }
+
+    function openCopyFallback(text) {
+      const ta = document.getElementById('copyFallbackTextarea');
+      ta.value = text;
+      document.getElementById('copySheetBackdrop').classList.add('open');
+      setTimeout(() => { ta.focus(); ta.select(); }, 50);
+    }
+
+    function closeCopyModal() {
+      document.getElementById('copySheetBackdrop').classList.remove('open');
+    }
+
+    function copyDaySummary() {
+      const students = getFilteredStudents();
+      const sessions = getSessionsForViewerDay(currentDateStr, students);
+      const statusMap = { present: 'حضر', late: 'تأخر', absent: 'غاب', excused: 'اعتذر' };
+      const lines = [BRAND_HEADER, `حضور ${formatArabicFullDate(currentDateStr)}:`];
+      for (const s of sessions) {
+        const t = formatTimeAr12(s.instant, VIEWER_TZ);
+        const rec = getAttendanceRecord(s.student.id, currentDateStr);
+        const rep = getSessionReport(s.student.id, currentDateStr);
+        const st = rec ? statusMap[rec.status] : 'لم يُسجَّل';
+        const repBrief = rep && rep.new_hifz ? ` | التسميع: ${rep.new_hifz} (${rep.hifz_grade})` : '';
+        lines.push(`- ${s.student.name} (${t}): ${st}${repBrief}`);
+      }
+      copyTextSafe(lines.join('\n'), 'تم نسخ ملخص اليوم');
+    }
+
+    // =========================================================================
+    // 7. RENDERING ALL TABS
+    // =========================================================================
+    function render() {
+      updateGroupCounts();
+      const viewerLabel = getZoneLabel(VIEWER_TZ);
+      if (currentTab === 'monthly') {
+        document.getElementById('dateNavLabel').textContent = `${formatArabicMonthYear(currentDateStr)} · بتوقيت ${viewerLabel}`;
+      } else {
+        document.getElementById('dateNavLabel').textContent = `${formatArabicFullDate(currentDateStr)} · بتوقيت ${viewerLabel}`;
+      }
+
+      document.getElementById('fabAddStudent').style.display = (currentTab === 'students') ? 'block' : 'none';
+
+      const main = document.getElementById('mainContainer');
+      if (currentTab === 'today') main.innerHTML = renderTodayTab(false);
+      else if (currentTab === 'teacher') main.innerHTML = renderTodayTab(true);
+      else if (currentTab === 'followup') main.innerHTML = renderFollowupTab();
+      else if (currentTab === 'monthly') main.innerHTML = renderMonthlyTab();
+      else if (currentTab === 'students') main.innerHTML = renderStudentsTab();
+      else if (currentTab === 'finance') main.innerHTML = renderFinanceTab();
+    }
+
+    function renderTodayTab(isTeacherFocus) {
+      const students = getFilteredStudents();
+      if (students.length === 0) {
+        return `<div class="footer-box"><p>لا يوجد طلاب في هذا القسم</p></div>`;
+      }
+
+      let html = '';
+
+      if (isTeacherFocus) {
+        html += `<div class="card" style="border-right-color:var(--teal); background:#F2FBF9;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 style="font-size:16px; font-weight:800;">👨‍🏫 بوابة المدرس – تسجيل الحضور وتقرير نهاية الحصة</h3>
+              <div class="meta-line">اختر اسم المدرس من الشريط العلوي لعرض طلابه فقط، واضغط «✍️ تسجيل تقرير نهاية الحصة» بعد انتهاء كل حلقة.</div>
+            </div>
+            <button class="action-btn primary" onclick="openLinksModal()">🔗 نسخ رابط خاص لكل مدرس</button>
+          </div>
+        </div>`;
+      } else {
+        const expiring = students
+          .map(s => ({ student: s, pkg: computePackageStats(s) }))
+          .filter(x => !x.pkg.isFree && x.pkg.left <= 2);
+
+        if (expiring.length > 0) {
+          html += `<div class="warning-box">
+            <div class="warning-title">⚠️ باقات قاربت على الانتهاء:</div>
+            <div class="warning-list">
+              ${expiring.map(x => `<span class="chip ${x.pkg.chipClass}">${x.student.name}: ${x.pkg.chipText}</span>`).join('')}
+            </div>
+          </div>`;
+        }
+      }
+
+      const sessions = getSessionsForViewerDay(currentDateStr, students);
+      let countPresent = 0, countLate = 0, countAbsent = 0, countExcused = 0, countUnrecorded = 0;
+
+      for (const sess of sessions) {
+        const rec = getAttendanceRecord(sess.student.id, currentDateStr);
+        if (!rec) countUnrecorded++;
+        else if (rec.status === 'present') countPresent++;
+        else if (rec.status === 'late') countLate++;
+        else if (rec.status === 'absent') countAbsent++;
+        else if (rec.status === 'excused') countExcused++;
+      }
+
+      html += `<div class="chips-row">
+        <span class="chip"><strong>${sessions.length} حلقات اليوم</strong></span>
+        <span class="chip chip-teal">حضر ${countPresent}</span>
+        <span class="chip chip-gold">تأخر ${countLate}</span>
+        <span class="chip chip-red">غاب ${countAbsent}</span>
+        <span class="chip chip-muted">اعتذر ${countExcused}</span>
+        <span class="chip">لم يُسجَّل ${countUnrecorded}</span>
+      </div>`;
+
+      if (sessions.length === 0) {
+        html += `<div class="footer-box"><p>لا توجد حلقات مجدولة في هذا اليوم لهذا القسم</p></div>`;
+        return html;
+      }
+
+      sessions.forEach((sess, idx) => {
+        const { student, slot, instant, viewerParts, teacherParts, studentParts } = sess;
+        const rec = getAttendanceRecord(student.id, currentDateStr);
+        const rep = getSessionReport(student.id, currentDateStr);
+        const statusClass = rec ? `status-${rec.status}` : '';
+        const pkg = computePackageStats(student);
+        const schedTz = student.schedule_tz || 'Africa/Cairo';
+        const studTz = student.student_tz || 'Europe/Istanbul';
+
+        const viewerTimeStr = formatTimeAr12(instant, VIEWER_TZ);
+        const teacherTimeStr = formatTimeAr12(instant, schedTz);
+        const studentTimeStr = formatTimeAr12(instant, studTz);
+
+        let tzChips = '';
+        if (schedTz !== VIEWER_TZ) {
+          const dayDiff = teacherParts.dateStr !== viewerParts.dateStr ? ` (${DAY_NAMES_AR[teacherParts.weekday]})` : '';
+          tzChips += `<span class="chip">موعد المعلم: ${teacherTimeStr} ${getZoneLabel(schedTz)}${dayDiff}</span>`;
+        }
+        if (studTz !== VIEWER_TZ) {
+          const dayDiff = studentParts.dateStr !== viewerParts.dateStr ? ` (${DAY_NAMES_AR[studentParts.weekday]})` : '';
+          tzChips += `<span class="chip">عند الطالب: ${studentTimeStr} ${getZoneLabel(studTz)}${dayDiff}</span>`;
+        }
+        if (willOffsetChangeWithin14Days(currentDateStr, schedTz, studTz)) {
+          tzChips += `<span class="chip chip-gold">تنبيه: فرق التوقيت سيتغير خلال أسبوعين، والدفتر يحسبه تلقائيًا</span>`;
+        }
+
+        const cleanPhone = (student.contact || '').replace(/[^\d+]/g, '').replace(/^\+/, '');
+
+        html += `<div class="card ${statusClass}">
+          <div class="card-top">
+            <div>
+              <div class="student-name">
+                <span class="${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${student.id}')" title="اضغط لتعديل بيانات الطالب">${student.name}</span>
+                ${slot.review ? `<span class="chip chip-gold ${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${student.id}')">مراجعة</span>` : ''}
+                ${student.group_tag === 'alaa' ? `<span class="chip chip-alaa ${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${student.id}')">قسم آلاء</span>` : ''}
+              </div>
+              <div class="meta-line ${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${student.id}')">
+                المعلم: <strong>${student.teacher || 'الشيخ محمود'}</strong>
+                ${student.duration_min ? ` · المدة: ${student.duration_min} دقيقة` : ''}
+              </div>
+            </div>
+            <div class="viewer-time-box ${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${student.id}')" title="اضغط لتعديل موعد الحلقة">
+              <div class="viewer-time">${viewerTimeStr}</div>
+              <div class="viewer-time-sub">بتوقيتك (${getZoneLabel(VIEWER_TZ)})</div>
+            </div>
+          </div>
+
+          <div class="chips-row" style="margin-bottom:8px;">
+            ${tzChips}
+            ${!lockedTeacherMode ? `<span class="chip ${pkg.chipClass} ${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${student.id}')" title="اضغط لتعديل الباقة">${pkg.chipText}</span>` : ''}
+          </div>
+
+          <div class="status-btns">
+            <button data-ui-key="btn_present" class="status-btn ${rec?.status === 'present' ? 'active-present' : ''}" onclick="toggleAttendance('${student.id}', '${currentDateStr}', 'present')">${uiText('btn_present')}</button>
+            <button data-ui-key="btn_late" class="status-btn ${rec?.status === 'late' ? 'active-late' : ''}" onclick="toggleAttendance('${student.id}', '${currentDateStr}', 'late')">${uiText('btn_late')}</button>
+            <button data-ui-key="btn_absent" class="status-btn ${rec?.status === 'absent' ? 'active-absent' : ''}" onclick="toggleAttendance('${student.id}', '${currentDateStr}', 'absent')">${uiText('btn_absent')}</button>
+            <button data-ui-key="btn_excused" class="status-btn ${rec?.status === 'excused' ? 'active-excused' : ''}" onclick="toggleAttendance('${student.id}', '${currentDateStr}', 'excused')">${uiText('btn_excused')}</button>
+          </div>
+
+          ${rep ? `
+          <div class="report-box">
+            <div style="font-weight:800; color:var(--teal); margin-bottom:4px;">✅ تقرير نهاية الحصة المسجّل:</div>
+            ${rep.new_hifz ? `<div>📖 <strong>الحفظ الجديد:</strong> ${rep.new_hifz} <span class="chip chip-teal">${rep.hifz_grade}</span></div>` : ''}
+            ${rep.revision ? `<div>🔁 <strong>المراجعة:</strong> ${rep.revision} <span class="chip">${rep.rev_grade}</span></div>` : ''}
+            ${rep.next_hw ? `<div>📌 <strong>الواجب القادم:</strong> ${rep.next_hw}</div>` : ''}
+            ${rep.notes ? `<div>💬 <strong>ملاحظات المدرس:</strong> ${rep.notes}</div>` : ''}
+          </div>` : ''}
+
+          <div class="card-actions">
+            <button data-ui-key="btn_report" class="action-btn purple" onclick="openReportModal('${student.id}', '${currentDateStr}')">${rep ? '✍️ تعديل تقرير الحصة' : uiText('btn_report')}</button>
+            <button data-ui-key="btn_reminder" class="action-btn primary" onclick="copyReminderByIndex(${idx})">${uiText('btn_reminder')}</button>
+            ${student.meet_link ? `<a data-ui-key="btn_meet" class="action-btn" href="${student.meet_link}" target="_blank" rel="noopener">${uiText('btn_meet')}</a>` : ''}
+            ${student.meet_link ? `<button data-ui-key="btn_copy_link" class="action-btn" onclick="copyTextSafe('${student.meet_link}', 'تم نسخ رابط الحلقة')">${uiText('btn_copy_link')}</button>` : ''}
+            ${cleanPhone.length >= 8 ? `<a data-ui-key="btn_whatsapp" class="action-btn whatsapp" href="https://wa.me/${cleanPhone}" target="_blank" rel="noopener">${uiText('btn_whatsapp')}</a>` : ''}
+            ${isAdmin() ? `<button data-ui-key="btn_edit_student" class="action-btn" onclick="openStudentModal('${student.id}')">${uiText('btn_edit_student')}</button>` : ''}
+          </div>
+        </div>`;
+      });
+
+      html += `<div class="footer-box">
+        <button class="full-btn" onclick="copyDaySummary()">📄 نسخ ملخص وتقارير اليوم</button>
+        <div class="helper-note">اضغطي الزر مرة لتسجيل الحالة، ومرة ثانية لإلغائها. وللمسؤول: اضغطي على أي اسم أو وقت أو شارة أو أيقونة لتعديلها مباشرة.</div>
+      </div>`;
+
+      window.__lastRenderedSessions = sessions;
+      return html;
+    }
+
+    function copyReminderByIndex(idx) {
+      const sess = (window.__lastRenderedSessions || [])[idx];
+      if (!sess) return;
+      copyTextSafe(buildReminderText(sess), 'تم نسخ رسالة التذكير');
+    }
+
+    // =========================================================================
+    // 8. TAB 3: المتابعة النهائية (FINAL FOLLOW-UP TABLE FOR SUPERVISORS & ADMIN)
+    // =========================================================================
+    function renderFollowupTab() {
+      const students = getFilteredStudents().slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      const reports = state.reports || [];
+
+      let rowsHtml = '';
+      for (const s of students) {
+        const pkg = computePackageStats(s);
+        const studentReports = reports.filter(r => r.student_id === s.id).sort((a, b) => b.date.localeCompare(a.date));
+        const latestRep = studentReports[0];
+
+        const slotsText = (s.slots || []).map(sl => `${DAY_NAMES_AR[sl.day]} ${formatWallTimeAr12(sl.time)}`).join('، ');
+
+        rowsHtml += `<tr>
+          <td><strong class="${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${s.id}')">${s.name}</strong></td>
+          <td><span class="chip ${s.group_tag === 'alaa' ? 'chip-alaa' : 'chip-teal'} ${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${s.id}')">${s.group_tag === 'alaa' ? 'قسم آلاء' : 'الشيخ محمود'}</span></td>
+          <td class="${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${s.id}')">${s.teacher || 'الشيخ محمود'}</td>
+          <td style="font-size:12px;" class="${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${s.id}')">${slotsText}</td>
+          <td><span class="chip ${pkg.chipClass} ${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${s.id}')">${pkg.chipText}</span></td>
+          <td class="editable-click" onclick="openReportModal('${s.id}', '${latestRep ? latestRep.date : currentDateStr}')">${latestRep ? `<strong>${latestRep.date}</strong><br>${latestRep.new_hifz || '—'} (${latestRep.hifz_grade || ''})` : '<span style="color:var(--muted);">لم يُسجّل تقرير بعد (اضغط للإضافة)</span>'}</td>
+          <td class="editable-click" onclick="openReportModal('${s.id}', '${latestRep ? latestRep.date : currentDateStr}')">${latestRep && latestRep.revision ? `${latestRep.revision} (${latestRep.rev_grade})` : '—'}</td>
+          <td class="editable-click" onclick="openReportModal('${s.id}', '${latestRep ? latestRep.date : currentDateStr}')">${latestRep && latestRep.next_hw ? latestRep.next_hw : '—'}</td>
+          <td class="editable-click" onclick="openReportModal('${s.id}', '${latestRep ? latestRep.date : currentDateStr}')">${latestRep && latestRep.notes ? latestRep.notes : (s.notes || '—')}</td>
+          <td style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button class="action-btn purple" onclick="openReportModal('${s.id}', '${currentDateStr}')">✍️ تقرير</button>
+            ${isAdmin() ? `<button class="action-btn" onclick="openStudentModal('${s.id}')">✏️ تعديل</button>` : ''}
+          </td>
+        </tr>`;
+      }
+
+      return `
+        <div class="card" style="border-right-color:var(--teal);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800;">📊 جدول المتابعة النهائية الشامل (${students.length} طالبًا)</h3>
+              <div class="meta-line">يعرض حالة كل طالب، باقته، وآخر تقرير حصة سجّله المدرس. (اضغطي على أي خانة لتعديل الطالب أو التقرير مباشرة).</div>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="rattel-table">
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>القسم</th>
+                <th>المعلم</th>
+                <th>المواعيد (بتوقيت مصر)</th>
+                <th>حالة الباقة</th>
+                <th>آخر تسميع (الحفظ الجديد)</th>
+                <th>المراجعة</th>
+                <th>الواجب القادم</th>
+                <th>ملاحظات المتابعة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. TAB 6: الأسعار والإدارة المالية (ADMIN PRICING & FINANCE TABLE)
+    // =========================================================================
+    function renderFinanceTab() {
+      const rates = state.rates || INITIAL_RATES;
+      const students = getFilteredStudents();
+
+      // Calculate totals without double-counting shared sibling fees!
+      const seenSharedPairs = new Set();
+      let totalEgpAll = 0;
+      let totalEgpMahmoud = 0;
+      let totalEgpAlaa = 0;
+
+      const rowsData = students.map(s => {
+        if (s.is_free || !s.fee) {
+          return { student: s, rate: 1, monthlyEgp: 0, perSessionEgp: 0, isSharedDuplicate: false };
+        }
+        const rate = Number(rates[s.currency] || 1);
+        const fullFeeEgp = Number(s.fee) * rate;
+        let isSharedDuplicate = false;
+
+        if (s.fee_shared_with && !s.fee_shared_with.includes('450')) {
+          const pairKey = [s.name.replace(/\s*\(.*?\)/g, '').trim(), s.fee_shared_with.trim()].sort().join('|');
+          if (seenSharedPairs.has(pairKey)) {
+            isSharedDuplicate = true;
+          } else {
+            seenSharedPairs.add(pairKey);
+          }
+        }
+
+        const effectiveMonthlyEgp = isSharedDuplicate ? 0 : fullFeeEgp;
+        totalEgpAll += effectiveMonthlyEgp;
+        if (s.group_tag === 'alaa') totalEgpAlaa += effectiveMonthlyEgp;
+        else totalEgpMahmoud += effectiveMonthlyEgp;
+
+        const perSessionEgp = s.package_sessions ? (fullFeeEgp / s.package_sessions) : 0;
+        return { student: s, rate, fullFeeEgp, effectiveMonthlyEgp, perSessionEgp, isSharedDuplicate };
+      });
+
+      const totalUsdEquiv = rates.USD ? (totalEgpAll / rates.USD).toFixed(1) : 0;
+
+      return `
+        <!-- KPI Summary Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">إجمالي تحصيل الأكاديمية (الشهري الصافي)</div>
+            <div class="kpi-val">${Math.round(totalEgpAll).toLocaleString('en-US')} ج.م</div>
+            <div class="kpi-sub">يعادل تقريبًا ${totalUsdEquiv} دولار (بدون تكرار رسوم الإخوة المشتركين)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">إجمالي قسم الشيخ محمود (18 طالبًا)</div>
+            <div class="kpi-val">${Math.round(totalEgpMahmoud).toLocaleString('en-US')} ج.م</div>
+            <div class="kpi-sub">صافي باقات طلاب الشيخ محمود</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">إجمالي قسم آلاء (5 طلاب – سما 85$)</div>
+            <div class="kpi-val" style="color:var(--purple);">${Math.round(totalEgpAlaa).toLocaleString('en-US')} ج.م</div>
+            <div class="kpi-sub">نوارة + تمارا + لطيفة + آدم + سما (85$)</div>
+          </div>
+        </div>
+
+        <!-- Editable Exchange Rates Box -->
+        <div class="card" style="border-right-color:var(--gold);">
+          <h3 style="font-size:15.5px; font-weight:800; margin-bottom:8px;">💱 أسعار الصرف مقابل الجنيه المصري (عدّلي أي سعر ليتم تحديث الجدول تلقائيًا):</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:8px;">
+            <div>
+              <label style="font-size:12px; font-weight:700;">الدولار (USD)</label>
+              <input type="number" step="0.01" class="form-control" value="${rates.USD}" onchange="updateRate('USD', this.value)">
+            </div>
+            <div>
+              <label style="font-size:12px; font-weight:700;">الريال (SAR)</label>
+              <input type="number" step="0.01" class="form-control" value="${rates.SAR}" onchange="updateRate('SAR', this.value)">
+            </div>
+            <div>
+              <label style="font-size:12px; font-weight:700;">الدرهم (AED)</label>
+              <input type="number" step="0.01" class="form-control" value="${rates.AED}" onchange="updateRate('AED', this.value)">
+            </div>
+            <div>
+              <label style="font-size:12px; font-weight:700;">اليورو (EUR)</label>
+              <input type="number" step="0.01" class="form-control" value="${rates.EUR}" onchange="updateRate('EUR', this.value)">
+            </div>
+            <div>
+              <label style="font-size:12px; font-weight:700;">الليرة التركية (TRY)</label>
+              <input type="number" step="0.01" class="form-control" value="${rates.TRY}" onchange="updateRate('TRY', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Financial Table -->
+        <div class="table-wrapper">
+          <table class="rattel-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الطالب</th>
+                <th>القسم</th>
+                <th>المعلم</th>
+                <th>البلد</th>
+                <th>الباقة والمدة</th>
+                <th>الرسوم بالعملة</th>
+                <th>المعادل بالجنيه (ج.م)</th>
+                <th>الحصة بالجنيه</th>
+                <th>حالة الباقة والتجديد</th>
+                <th>تحصيل وتعديل</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsData.map((r, i) => {
+                const s = r.student;
+                const pkg = computePackageStats(s);
+                const curAr = CURRENCY_LABELS[s.currency] || s.currency || '';
+                const isConfirmingPay = pendingPaymentConfirmId === s.id;
+                return `<tr>
+                  <td>${i + 1}</td>
+                  <td><strong class="editable-click" onclick="openStudentModal('${s.id}')" title="اضغط لتعديل الطالب">${s.name}</strong></td>
+                  <td><span class="chip ${s.group_tag === 'alaa' ? 'chip-alaa' : 'chip-teal'} editable-click" onclick="openStudentModal('${s.id}')">${s.group_tag === 'alaa' ? 'آلاء' : 'الشيخ محمود'}</span></td>
+                  <td class="editable-click" onclick="openStudentModal('${s.id}')">${s.teacher || 'الشيخ محمود'}</td>
+                  <td class="editable-click" onclick="openStudentModal('${s.id}')">${getZoneLabel(s.student_tz)}</td>
+                  <td class="editable-click" onclick="openStudentModal('${s.id}')">${s.package_sessions ? `${s.package_sessions} حصة` : '—'}${s.duration_min ? ` (${s.duration_min} د)` : ''}</td>
+                  <td class="editable-click" onclick="openStudentModal('${s.id}')" title="اضغط لتعديل السعر أو العملة">
+                    ${s.is_free ? '<span class="chip chip-teal">بدون رسوم</span>' : `<strong>${s.fee} ${curAr} ✏️</strong>`}
+                    ${s.fee_shared_with ? `<div style="font-size:11px; color:var(--muted);">مشترك مع: ${s.fee_shared_with}</div>` : ''}
+                  </td>
+                  <td>
+                    ${s.is_free ? '0 ج.م' : r.isSharedDuplicate ? `<span style="color:var(--muted); font-size:11.5px;">مُحتسب مع ${s.fee_shared_with} (${Math.round(r.fullFeeEgp)} ج.م)</span>` : `<strong>${Math.round(r.fullFeeEgp).toLocaleString('en-US')} ج.م</strong>`}
+                  </td>
+                  <td>${s.is_free ? '0' : Math.round(r.perSessionEgp)} ج.م</td>
+                  <td><span class="chip ${pkg.chipClass} editable-click" onclick="openStudentModal('${s.id}')">${pkg.chipText}</span></td>
+                  <td style="display:flex; gap:4px; flex-wrap:wrap;">
+                    ${!s.is_free ? `<button data-ui-key="btn_pay_received" class="action-btn ${isConfirmingPay ? 'danger' : 'primary'}" onclick="handlePaymentTap('${s.id}')">${isConfirmingPay ? 'تأكيد الاستلام ✓' : uiText('btn_pay_received')}</button>` : ''}
+                    <button class="action-btn" onclick="openStudentModal('${s.id}')">✏️ تعديل</button>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateRate(cur, val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 0) {
+        if (!state.rates) state.rates = { ...INITIAL_RATES };
+        state.rates[cur] = num;
+        saveState();
+        render();
+        showToast(`تم تحديث سعر صرف ${cur}`);
+      }
+    }
+
+    // =========================================================================
+    // 10. MONTHLY & STUDENTS TABS
+    // =========================================================================
+    function cycleDaySquareStatus(studentId, dateStr) {
+      const order = [null, 'present', 'late', 'absent', 'excused'];
+      const rec = getAttendanceRecord(studentId, dateStr);
+      const curIdx = rec ? order.indexOf(rec.status) : 0;
+      const nextStatus = order[(curIdx + 1) % order.length];
+      const existingIdx = state.attendance.findIndex(a => a.student_id === studentId && a.date === dateStr);
+      const student = state.students.find(s => s.id === studentId);
+      const statusAr = { present: 'حضر ✅', late: 'تأخر ⏰', absent: 'غاب ❌', excused: 'اعتذر 🌿' };
+
+      if (!nextStatus) {
+        if (existingIdx >= 0) state.attendance.splice(existingIdx, 1);
+        showToast(`${student ? student.name : ''} (${dateStr}): أُلغي التسجيل`);
+      } else {
+        const newRec = { student_id: studentId, date: dateStr, status: nextStatus, recorded_at: new Date().toISOString() };
+        if (existingIdx >= 0) state.attendance[existingIdx] = newRec;
+        else state.attendance.push(newRec);
+        showToast(`${student ? student.name : ''} (${dateStr}): ${statusAr[nextStatus]}`);
+      }
+      saveState();
+      render();
+    }
+
+    function renderMonthlyTab() {
+      const students = getFilteredStudents().slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      const [year, month] = currentDateStr.split('-').map(Number);
+      const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+      const todayViewerStr = getPartsInZone(new Date(), VIEWER_TZ).dateStr;
+
+      let html = `<div class="chips-row">
+        <span class="chip chip-teal">■ حضر</span>
+        <span class="chip chip-gold">■ تأخر</span>
+        <span class="chip chip-red">■ غاب</span>
+        <span class="chip chip-muted">■ اعتذر</span>
+        <span class="chip" style="border:1.5px dashed var(--red); color:var(--red);">□ فائت لم يُسجَّل</span>
+        <span class="chip" style="background:#FEF3C7; color:#92400E;">💡 اضغطي على أي مربع يوم لتغيير حالة حضوره مباشرة</span>
+      </div>`;
+
+      for (const student of students) {
+        const scheduledDays = [];
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const sess = getSessionsForViewerDay(dStr, [student]);
+          if (sess.length > 0) scheduledDays.push({ dayNum: d, dateStr: dStr });
+        }
+
+        let cPresent = 0, cLate = 0, cAbsent = 0, cExcused = 0, cUnrec = 0;
+        for (const sd of scheduledDays) {
+          const rec = getAttendanceRecord(student.id, sd.dateStr);
+          if (!rec) cUnrec++;
+          else if (rec.status === 'present') cPresent++;
+          else if (rec.status === 'late') cLate++;
+          else if (rec.status === 'absent') cAbsent++;
+          else if (rec.status === 'excused') cExcused++;
+        }
+
+        const totalSched = scheduledDays.length;
+        const attended = cPresent + cLate;
+        const pct = totalSched > 0 ? Math.round((attended / totalSched) * 100) : 0;
+
+        html += `<div class="card">
+          <div class="card-top">
+            <div>
+              <div class="student-name ${isAdmin() ? 'editable-click' : ''}" onclick="if(isAdmin()) openStudentModal('${student.id}')">${student.name}</div>
+              <div class="meta-line">${student.teacher || ''}</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="chip chip-teal">${attended} / ${totalSched} هذا الشهر</span>
+              ${isAdmin() ? `<button class="action-btn" onclick="openStudentModal('${student.id}')">✏️ تعديل</button>` : ''}
+            </div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="chips-row" style="margin-bottom:6px;">
+            <span class="chip chip-teal">حضر ${cPresent}</span>
+            <span class="chip chip-gold">تأخر ${cLate}</span>
+            <span class="chip chip-red">غاب ${cAbsent}</span>
+            <span class="chip chip-muted">اعتذر ${cExcused}</span>
+            <span class="chip">لم يُسجَّل ${cUnrec}</span>
+          </div>
+          <div class="day-squares">
+            ${scheduledDays.map(sd => {
+              const rec = getAttendanceRecord(student.id, sd.dateStr);
+              let sqClass = '';
+              if (rec) sqClass = `sq-${rec.status}`;
+              else if (sd.dateStr < todayViewerStr) sqClass = 'sq-unrecorded-past';
+              return `<div class="day-sq ${sqClass}" onclick="cycleDaySquareStatus('${student.id}', '${sd.dateStr}')" title="${sd.dateStr} — اضغط لتغيير الحالة">${sd.dayNum}</div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+      return html;
+    }
+
+    function renderStudentsTab() {
+      const students = getFilteredStudents().slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      let html = '';
+
+      for (const student of students) {
+        const pkg = computePackageStats(student);
+        const slotsText = (student.slots || []).map(sl => {
+          const rev = sl.review ? ' (مراجعة)' : '';
+          return `${DAY_NAMES_AR[sl.day]} ${formatWallTimeAr12(sl.time)}${rev}`;
+        }).join('، ') + ` · بتوقيت ${getZoneLabel(student.schedule_tz || 'Africa/Cairo')}`;
+
+        const curLabel = CURRENCY_LABELS[student.currency] || student.currency || '';
+        const feeText = student.is_free
+          ? 'بدون رسوم'
+          : `${student.fee || 0} ${curLabel}${student.fee_shared_with ? ` مع ${student.fee_shared_with}` : ''}`;
+
+        const lastPayment = state.payments
+          .filter(p => p.student_id === student.id)
+          .sort((a, b) => b.paid_on.localeCompare(a.paid_on))[0];
+
+        const isConfirmingPay = pendingPaymentConfirmId === student.id;
+        const cleanPhone = (student.contact || '').replace(/[^\d+]/g, '').replace(/^\+/, '');
+
+        html += `<div class="card">
+          <div class="card-top">
+            <div>
+              <div class="student-name">
+                <span class="editable-click" onclick="openStudentModal('${student.id}')">${student.name}</span>
+                ${student.group_tag === 'alaa' ? `<span class="chip chip-alaa editable-click" onclick="openStudentModal('${student.id}')">قسم آلاء</span>` : `<span class="chip chip-teal editable-click" onclick="openStudentModal('${student.id}')">الشيخ محمود</span>`}
+              </div>
+              <div class="meta-line editable-click" onclick="openStudentModal('${student.id}')">${student.teacher ? `المعلم: ${student.teacher}` : ''}</div>
+              <div class="meta-line editable-click" onclick="openStudentModal('${student.id}')" style="color:var(--ink); font-weight:500; margin-top:4px;">📅 ${slotsText}</div>
+            </div>
+            <button data-ui-key="btn_edit_student" class="action-btn" onclick="openStudentModal('${student.id}')">${uiText('btn_edit_student')}</button>
+          </div>
+
+          <div class="chips-row" style="margin-top:8px;">
+            <span class="chip editable-click" onclick="openStudentModal('${student.id}')">الطالب في ${getZoneLabel(student.student_tz)}</span>
+            ${student.package_sessions ? `<span class="chip editable-click" onclick="openStudentModal('${student.id}')">الباقة ${student.package_sessions} حصة</span>` : ''}
+            ${student.duration_min ? `<span class="chip editable-click" onclick="openStudentModal('${student.id}')">${student.duration_min} دقيقة</span>` : ''}
+            <span class="chip editable-click" onclick="openStudentModal('${student.id}')">${student.meet_link ? 'الرابط مضاف' : 'بلا رابط'}</span>
+            ${student.contact ? `<span class="chip editable-click" onclick="openStudentModal('${student.id}')">📞 ${student.contact}</span>` : ''}
+          </div>
+
+          ${(!student.is_free && !lockedTeacherMode) ? `
+          <div class="payment-row">
+            <div>
+              <strong class="editable-click" onclick="openStudentModal('${student.id}')">💰 ${feeText}</strong>
+              <span class="chip ${pkg.chipClass} editable-click" onclick="openStudentModal('${student.id}')" style="margin-right:6px;">${pkg.chipText}</span>
+              ${lastPayment ? `<div class="meta-line">آخر دفعة: ${lastPayment.paid_on}</div>` : ''}
+            </div>
+            <button data-ui-key="btn_pay_received" class="action-btn ${isConfirmingPay ? 'danger' : 'primary'}" onclick="handlePaymentTap('${student.id}')">
+              ${isConfirmingPay ? 'اضغطي للتأكيد ✓' : uiText('btn_pay_received')}
+            </button>
+          </div>` : ''}
+
+          ${student.notes ? `<div class="meta-line editable-click" onclick="openStudentModal('${student.id}')" style="margin-top:6px;">📝 ${student.notes}</div>` : ''}
+          ${cleanPhone.length >= 8 ? `<div style="margin-top:8px;"><a class="action-btn whatsapp" href="https://wa.me/${cleanPhone}" target="_blank">💬 مراسلة ولي الأمر واتساب</a></div>` : ''}
+        </div>`;
+      }
+      return html;
+    }
+
+    function handlePaymentTap(studentId) {
+      if (pendingPaymentConfirmId !== studentId) {
+        pendingPaymentConfirmId = studentId;
+        render();
+        setTimeout(() => {
+          if (pendingPaymentConfirmId === studentId) { pendingPaymentConfirmId = null; render(); }
+        }, 4000);
+        return;
+      }
+
+      const student = state.students.find(s => s.id === studentId);
+      if (!student) return;
+      const pkg = computePackageStats(student);
+      const todayStr = getPartsInZone(new Date(), VIEWER_TZ).dateStr;
+
+      state.payments.push({
+        id: 'pay_' + Date.now(),
+        student_id: student.id,
+        paid_on: todayStr,
+        amount: student.fee,
+        currency: student.currency,
+        sessions_used_before: pkg.used,
+        created_at: new Date().toISOString()
+      });
+
+      student.cycle_start = todayStr;
+      student.cycle_start_at = new Date().toISOString();
+      student.done_before_cycle = 0;
+      pendingPaymentConfirmId = null;
+
+      saveState();
+      showToast('سُجّلت الدفعة، وبدأت باقة جديدة');
+      render();
+    }
+
+    // =========================================================================
+    // 11. TEACHER DIRECT LINKS MODAL (WITH ADMIN EDITING OF TEACHER ROOMS)
+    // =========================================================================
+    function openLinksModal() {
+      const base = window.location.origin + window.location.pathname;
+      const rooms = getTeacherRooms();
+      const links = [
+        { title: '👑 الرابط الشامل للإدارة (أم شهاب – الكل + الأسعار)', url: base },
+        { title: '👩‍💼 رابط المشرفة آلاء (قسم طلاب آلاء الـ 5)', url: `${base}?role=alaa` },
+        { title: '👨‍🏫 صفحة الشيخ محمود (18 طالبًا – بدون أسعار الإدارة)', url: `${base}?teacher=mahmoud` },
+        { title: '👩‍🏫 صفحة المعلمة أ. مها (نوارة وتمارا – بدون أسعار)', url: `${base}?teacher=maha` },
+        { title: '👩‍🏫 صفحة المعلمة أ. يارا (لطيفة وآدم – بدون أسعار)', url: `${base}?teacher=yara` },
+        { title: '👩‍🏫 صفحة المعلمة أ. إيمان (سما – بدون أسعار)', url: `${base}?teacher=iman` }
+      ];
+
+      const sheet = document.getElementById('linksSheetContent');
+      sheet.innerHTML = `
+        <div class="sheet-header">
+          <h3>🔗 روابط الصفحات وغرف المعلمين (قابلة للتعديل للمسؤول)</h3>
+          <button class="action-btn" onclick="closeLinksModal()">إغلاق ✕</button>
+        </div>
+        <p class="meta-line" style="margin-bottom:12px;">أرسلي لكل معلم/معلمة الرابط الخاص به؛ كما يمكنكِ تعديل روابط وأسماء غرف الحلقات الثابتة بالأسفل:</p>
+        ${links.map(l => `
+          <div class="card" style="padding:10px 12px; margin-bottom:8px;">
+            <div style="font-weight:800; font-size:13.5px; margin-bottom:4px;">${l.title}</div>
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <input class="form-control" value="${l.url}" readonly style="font-size:12px; direction:ltr; min-height:34px;">
+              <button class="action-btn primary" onclick="copyTextSafe('${l.url}', 'تم نسخ الرابط')">نسخ</button>
+            </div>
+          </div>
+        `).join('')}
+
+        <h4 style="margin:14px 0 8px; color:var(--teal); font-weight:800;">🎥 غرف الحلقات الثابتة للمعلمين (يمكن للمسؤول تعديل الاسم والرابط):</h4>
+        ${Object.entries(rooms).map(([key, r]) => `
+          <div class="card" style="padding:10px 12px; margin-bottom:8px; border-right-color:var(--gold);">
+            <div class="form-grid" style="margin-bottom:6px;">
+              <div>
+                <label style="font-size:11.5px; font-weight:700;">اسم الغرفة / المعلم</label>
+                <input id="room_label_${key}" class="form-control" value="${r.label}" style="min-height:34px; font-size:13px;">
+              </div>
+              <div>
+                <label style="font-size:11.5px; font-weight:700;">رابط الغرفة (Meet / Zoom)</label>
+                <input id="room_url_${key}" class="form-control" value="${r.url}" style="min-height:34px; font-size:12px; direction:ltr;">
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; justify-content:flex-end;">
+              <button class="action-btn" onclick="copyTextSafe(document.getElementById('room_url_${key}').value, 'تم نسخ رابط الغرفة')">📋 نسخ الرابط</button>
+              <button class="action-btn primary" onclick="saveTeacherRoom('${key}')">💾 حفظ تعديل الغرفة</button>
+            </div>
+          </div>
+        `).join('')}
+      `;
+      document.getElementById('linksSheetBackdrop').classList.add('open');
+    }
+
+    function saveTeacherRoom(key) {
+      if (!state.teacherRooms) state.teacherRooms = { ...DEFAULT_TEACHER_ROOMS };
+      const label = document.getElementById('room_label_' + key)?.value.trim() || DEFAULT_TEACHER_ROOMS[key].label;
+      const url = document.getElementById('room_url_' + key)?.value.trim() || DEFAULT_TEACHER_ROOMS[key].url;
+      state.teacherRooms[key] = { label, url };
+      fillTeacherRooms(state);
+      saveState();
+      render();
+      showToast('تم حفظ تعديل غرفة المعلم بنجاح ✅');
+    }
+
+    function closeLinksModal() {
+      document.getElementById('linksSheetBackdrop').classList.remove('open');
+    }
+
+    // =========================================================================
+    // 11B. ADMIN UNIVERSAL ICON & UI ELEMENT EDITOR
+    // =========================================================================
+    function toggleAdminEditMode() {
+      if (!isAdmin()) return;
+      adminEditMode = !adminEditMode;
+      document.body.classList.toggle('admin-edit-mode', adminEditMode);
+      const btn = document.getElementById('btnAdminEditMode');
+      if (btn) {
+        btn.innerHTML = adminEditMode ? '✅ إنهاء تعديل الأيقونات' : '🛠️ تعديل الأيقونات';
+        btn.style.background = adminEditMode ? '#008F89' : '#FEF3C7';
+        btn.style.color = adminEditMode ? '#FFFFFF' : '#92400E';
+      }
+      if (adminEditMode) {
+        showToast('وضع تعديل الأيقونات مفعّل: اضغطي على أي أيقونة أو زر في الصفحة لتعديله!');
+      } else {
+        showToast('تم إنهاء وضع تعديل الأيقونات');
+      }
+    }
+
+    // Global capture click handler when Admin Edit Mode is ON
+    document.addEventListener('click', (e) => {
+      if (!adminEditMode || !isAdmin()) return;
+      // Ignore clicks inside modals or on the toggle banner itself
+      if (e.target.closest('.sheet') || e.target.closest('#adminEditBanner') || e.target.closest('#btnAdminEditMode')) return;
+
+      const uiEl = e.target.closest('[data-ui-key]');
+      if (uiEl) {
+        e.preventDefault();
+        e.stopPropagation();
+        const key = uiEl.getAttribute('data-ui-key');
+        openSingleIconEditor(key);
+        return;
+      }
+    }, true);
+
+    function openSingleIconEditor(key) {
+      const meta = DEFAULT_UI_ELEMENTS[key] || { label: key, defaultVal: uiText(key) };
+      const curVal = uiText(key);
+      const sheet = document.getElementById('iconEditSheetContent');
+
+      sheet.innerHTML = `
+        <div class="sheet-header">
+          <div>
+            <h3>🛠️ تعديل الأيقونة والعنوان: ${meta.label}</h3>
+            <div class="meta-line">اختاري أيقونة جديدة من اللوحة أو اكتبي النص/الأيقونة التي تريدينها بحرية:</div>
+          </div>
+          <button class="action-btn" onclick="closeIconEditModal()">إغلاق ✕</button>
+        </div>
+
+        ${!meta.isImg ? `
+        <label style="font-size:13px; font-weight:700;">١) اضغطي على أي أيقونة لإضافتها أو استبدالها فورًا:</label>
+        <div class="icon-picker-grid">
+          ${ICON_PICKER_LIST.map(ic => `<button type="button" class="icon-pick-btn" onclick="pickIconForInput('${ic}')">${ic}</button>`).join('')}
+        </div>` : ''}
+
+        <div class="form-group">
+          <label>${meta.isImg ? 'رابط صورة الشعار الجديد (URL)' : '٢) النص والأيقونة المعروضة على الزر/العنصر'}</label>
+          <input id="single_ui_input" class="form-control" value="${curVal.replace(/"/g, '&quot;')}" style="font-size:16px; font-weight:700;">
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button class="full-btn" style="flex:2; margin:0;" onclick="saveSingleIconEdit('${key}')">💾 حفظ التعديل فورًا</button>
+          <button class="action-btn danger" style="min-height:48px;" onclick="resetSingleIconEdit('${key}')">🔄 استعادة الافتراضي</button>
+        </div>
+        <div style="margin-top:12px; text-align:center;">
+          <button class="edit-link" onclick="openCustomUiModal()">📋 فتح قائمة تعديل جميع أيقونات وأزرار المنصة في شاشة واحدة</button>
+        </div>
+      `;
+      document.getElementById('iconEditSheetBackdrop').classList.add('open');
+    }
+
+    function pickIconForInput(icon) {
+      const inp = document.getElementById('single_ui_input');
+      if (!inp) return;
+      // Replace leading emoji/icon if present, or prepend
+      const stripped = inp.value.replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\+\s]+/u, '').trim();
+      inp.value = `${icon} ${stripped}`.trim();
+      inp.focus();
+    }
+
+    function saveSingleIconEdit(key) {
+      const val = document.getElementById('single_ui_input')?.value.trim();
+      if (!state.customUI) state.customUI = {};
+      if (val) state.customUI[key] = val;
+      else delete state.customUI[key];
+      saveState();
+      closeIconEditModal();
+      render();
+      showToast('تم حفظ تعديل الأيقونة/الزر بنجاح ✅');
+    }
+
+    function resetSingleIconEdit(key) {
+      if (state.customUI) delete state.customUI[key];
+      saveState();
+      closeIconEditModal();
+      render();
+      showToast('تمت استعادة الأيقونة الافتراضية');
+    }
+
+    function openCustomUiModal() {
+      const sheet = document.getElementById('iconEditSheetContent');
+      const rows = Object.entries(DEFAULT_UI_ELEMENTS).map(([key, meta]) => {
+        const val = uiText(key);
+        return `
+          <div class="form-group" style="background:#FAF8F3; padding:10px; border-radius:10px; border:1px solid var(--line); margin-bottom:8px;">
+            <label style="font-size:12.5px; color:var(--teal);">${meta.label}</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input id="all_ui_${key}" class="form-control" value="${val.replace(/"/g, '&quot;')}" style="min-height:38px;">
+              <button class="action-btn" onclick="openSingleIconEditor('${key}')" title="اختيار أيقونة">🎨 أيقونة</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      sheet.innerHTML = `
+        <div class="sheet-header">
+          <div>
+            <h3>🎨 لوحة تحكم المسؤول في جميع أيقونات وعناوين المنصة</h3>
+            <div class="meta-line">عدّلي أي أيقونة أو زر أو تبويب ثم اضغطي حفظ بالأسفل:</div>
+          </div>
+          <button class="action-btn" onclick="closeIconEditModal()">إغلاق ✕</button>
+        </div>
+        <div style="max-height:55vh; overflow-y:auto; padding-left:4px;">
+          ${rows}
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button class="full-btn" style="flex:2; margin:0;" onclick="saveAllCustomUi()">💾 حفظ جميع تعديلات الأيقونات</button>
+          <button class="action-btn danger" style="min-height:48px;" onclick="resetAllCustomUi()">🔄 استعادة الكل للافتراضي</button>
+        </div>
+      `;
+      document.getElementById('iconEditSheetBackdrop').classList.add('open');
+    }
+
+    function saveAllCustomUi() {
+      if (!state.customUI) state.customUI = {};
+      for (const key of Object.keys(DEFAULT_UI_ELEMENTS)) {
+        const el = document.getElementById('all_ui_' + key);
+        if (el) {
+          const v = el.value.trim();
+          if (v && v !== DEFAULT_UI_ELEMENTS[key].defaultVal) state.customUI[key] = v;
+          else delete state.customUI[key];
+        }
+      }
+      saveState();
+      closeIconEditModal();
+      render();
+      showToast('تم حفظ جميع تعديلات الأيقونات والأزرار ✅');
+    }
+
+    function resetAllCustomUi() {
+      state.customUI = {};
+      saveState();
+      closeIconEditModal();
+      render();
+      showToast('تمت استعادة جميع الأيقونات الافتراضية');
+    }
+
+    function closeIconEditModal() {
+      document.getElementById('iconEditSheetBackdrop').classList.remove('open');
+    }
+
+    // =========================================================================
+    // 12. ADD / EDIT STUDENT MODAL
+    // =========================================================================
+    const WEEK_ORDER = [6, 0, 1, 2, 3, 4, 5];
+
+    function openStudentModal(studentId) {
+      pendingDeleteConfirmId = null;
+      const isEdit = Boolean(studentId);
+      const s = isEdit
+        ? JSON.parse(JSON.stringify(state.students.find(x => x.id === studentId)))
+        : {
+            id: '', name: '', teacher: currentGroupFilter === 'alaa' ? 'أ. مها (تابعة لآلاء)' : 'الشيخ محمود',
+            group_tag: currentGroupFilter === 'alaa' ? 'alaa' : 'mahmoud',
+            schedule_tz: 'Africa/Cairo', student_tz: 'Europe/Istanbul',
+            slots: [{ day: 6, time: '16:00', review: false }],
+            duration_min: 40, package_sessions: 8, fee: 100, currency: 'USD',
+            done_before_cycle: 0, fee_shared_with: '', is_free: false,
+            meet_link: '', contact: '', notes: '', active: true
+          };
+
+      const pkg = isEdit ? computePackageStats(s) : { used: 0 };
+      const sheet = document.getElementById('studentSheetContent');
+      const tzOptions = TIME_ZONES.map(z => `<option value="${z.id}">${z.label} (${z.id})</option>`).join('');
+
+      let dayRowsHtml = '';
+      for (const dayIdx of WEEK_ORDER) {
+        const existingSlot = (s.slots || []).find(sl => Number(sl.day) === dayIdx);
+        const checked = existingSlot ? 'checked' : '';
+        const timeVal = existingSlot ? existingSlot.time : '16:00';
+        const revChecked = existingSlot && existingSlot.review ? 'checked' : '';
+        dayRowsHtml += `<div class="slot-edit-row">
+          <label style="min-width:75px; font-weight:700;"><input type="checkbox" class="slot-day-cb" data-day="${dayIdx}" ${checked} onchange="updateModalLivePreview()"> ${DAY_NAMES_AR[dayIdx]}</label>
+          <input type="time" class="form-control slot-time-inp" data-day="${dayIdx}" value="${timeVal}" style="max-width:130px; min-height:36px;" onchange="updateModalLivePreview()">
+          <label style="font-size:12.5px;"><input type="checkbox" class="slot-rev-cb" data-day="${dayIdx}" ${revChecked}> مراجعة</label>
+        </div>`;
+      }
+
+      sheet.innerHTML = `
+        <div class="sheet-header">
+          <h3>${isEdit ? `تعديل بيانات: ${s.name}` : 'إضافة طالب جديد'}</h3>
+          <button class="action-btn" onclick="closeStudentModal()">إغلاق ✕</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اسم الطالب *</label>
+            <input id="f_name" class="form-control" value="${s.name || ''}">
+          </div>
+          <div class="form-group">
+            <label>المعلم / المعلمة</label>
+            <input id="f_teacher" class="form-control" value="${s.teacher || ''}">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>القسم / الصفحة</label>
+            <select id="f_group_tag" class="form-control">
+              <option value="mahmoud" ${s.group_tag !== 'alaa' ? 'selected' : ''}>صفحة الشيخ محمود</option>
+              <option value="alaa" ${s.group_tag === 'alaa' ? 'selected' : ''}>صفحة طلاب آلاء</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المدة (دقيقة)</label>
+            <input id="f_duration" type="number" class="form-control" value="${s.duration_min || ''}">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>المواعيد بتوقيت (المعلم)</label>
+            <select id="f_schedule_tz" class="form-control" onchange="updateModalLivePreview()">${tzOptions}</select>
+          </div>
+          <div class="form-group">
+            <label>الطالب يعيش في</label>
+            <select id="f_student_tz" class="form-control" onchange="updateModalLivePreview()">${tzOptions}</select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>أيام الحلقة وساعتها</label>
+          ${dayRowsHtml}
+          <div id="modalLivePreview" class="chip chip-teal" style="margin-top:6px; display:inline-block;"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>عدد حصص الباقة</label>
+            <select id="f_package" class="form-control">
+              <option value="4" ${s.package_sessions == 4 ? 'selected' : ''}>4 حصص</option>
+              <option value="8" ${(!s.package_sessions || s.package_sessions == 8) ? 'selected' : ''}>8 حصص</option>
+              <option value="12" ${s.package_sessions == 12 ? 'selected' : ''}>12 حصة</option>
+              <option value="16" ${s.package_sessions == 16 ? 'selected' : ''}>16 حصة</option>
+              <option value="20" ${s.package_sessions == 20 ? 'selected' : ''}>20 حصة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>رقم الحصة / الحلقة الحالية من الباقة</label>
+            <input id="f_used" type="number" min="0" class="form-control" value="${pkg.used || 0}">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>مبلغ الباقة</label>
+            <input id="f_fee" type="number" class="form-control" value="${s.fee ?? ''}">
+          </div>
+          <div class="form-group">
+            <label>العملة</label>
+            <select id="f_currency" class="form-control">
+              ${['USD', 'SAR', 'TRY', 'EUR', 'AED', 'EGP'].map(c => `<option value="${c}" ${s.currency === c ? 'selected' : ''}>${c} (${CURRENCY_LABELS[c]})</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>المبلغ مشترك مع</label>
+            <input id="f_shared" class="form-control" value="${s.fee_shared_with || ''}">
+          </div>
+          <div class="form-group" style="display:flex; align-items:center; padding-top:22px;">
+            <label><input id="f_free" type="checkbox" ${s.is_free ? 'checked' : ''}> بدون رسوم</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>رابط دخول الحلقة</label>
+          <input id="f_meet" class="form-control" value="${s.meet_link || ''}">
+        </div>
+        <div class="form-group">
+          <label>التواصل (واتساب ولي الأمر)</label>
+          <input id="f_contact" class="form-control" value="${s.contact || ''}">
+        </div>
+        <div class="form-group">
+          <label>ملاحظات</label>
+          <input id="f_notes" class="form-control" value="${s.notes || ''}">
+        </div>
+        <button class="full-btn" onclick="saveStudentForm('${isEdit ? s.id : ''}')">💾 حفظ بيانات الطالب</button>
+        ${isEdit ? `<button id="btnDeleteStudent" class="action-btn danger" style="width:100%; justify-content:center; min-height:44px;" onclick="handleDeleteStudent('${s.id}')">🗑️ حذف الطالب</button>` : ''}
+      `;
+
+      document.getElementById('f_schedule_tz').value = s.schedule_tz || 'Africa/Cairo';
+      document.getElementById('f_student_tz').value = s.student_tz || 'Europe/Istanbul';
+      window.__editingStudentOrigUsed = pkg.used || 0;
+      updateModalLivePreview();
+      document.getElementById('studentSheetBackdrop').classList.add('open');
+    }
+
+    function updateModalLivePreview() {
+      const schedTz = document.getElementById('f_schedule_tz')?.value || 'Africa/Cairo';
+      const studTz = document.getElementById('f_student_tz')?.value || 'Europe/Istanbul';
+      const firstChecked = document.querySelector('.slot-day-cb:checked');
+      const previewEl = document.getElementById('modalLivePreview');
+      if (!previewEl) return;
+      if (!firstChecked) { previewEl.textContent = 'اختاري يومًا واحدًا على الأقل'; return; }
+      const day = Number(firstChecked.getAttribute('data-day'));
+      const timeVal = document.querySelector(`.slot-time-inp[data-day="${day}"]`)?.value || '16:00';
+      let testDate = currentDateStr;
+      for (let i = 0; i < 7; i++) {
+        const cand = addDaysToDateStr(currentDateStr, i);
+        if (getWeekdayOfDateStr(cand) === day) { testDate = cand; break; }
+      }
+      const inst = wallClockToInstant(testDate, timeVal, schedTz);
+      previewEl.textContent = `${DAY_NAMES_AR[day]} ${formatTimeAr12(inst, schedTz)} ${getZoneLabel(schedTz)} = عند الطالب (${getZoneLabel(studTz)}): ${formatTimeAr12(inst, studTz)} · عندك: ${formatTimeAr12(inst, VIEWER_TZ)}`;
+    }
+
+    function closeStudentModal() {
+      document.getElementById('studentSheetBackdrop').classList.remove('open');
+    }
+
+    function generateUniqueSlug(name) {
+      let base = name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^\w\u0600-\u06FF-]/g, '') || 'student';
+      let slug = base, counter = 2;
+      while (state.students.some(s => s.id === slug)) slug = `${base}-${counter++}`;
+      return slug;
+    }
+
+    function saveStudentForm(existingId) {
+      const name = document.getElementById('f_name').value.trim();
+      if (!name) { showToast('يرجى إدخال اسم الطالب'); return; }
+      const slots = [];
+      document.querySelectorAll('.slot-day-cb:checked').forEach(cb => {
+        const day = Number(cb.getAttribute('data-day'));
+        const time = document.querySelector(`.slot-time-inp[data-day="${day}"]`)?.value || '16:00';
+        const review = Boolean(document.querySelector(`.slot-rev-cb[data-day="${day}"]`)?.checked);
+        slots.push({ day, time, review });
+      });
+      const usedInput = parseInt(document.getElementById('f_used').value, 10) || 0;
+      const todayStr = getPartsInZone(new Date(), VIEWER_TZ).dateStr;
+      const teacherVal = document.getElementById('f_teacher').value.trim() || 'الشيخ محمود';
+      const tKey = teacherVal.includes('مها') ? 'maha' : teacherVal.includes('يارا') ? 'yara' : teacherVal.includes('إيمان') ? 'iman' : 'mahmoud';
+
+      if (existingId) {
+        const s = state.students.find(x => x.id === existingId);
+        if (!s) return;
+        s.name = name; s.teacher = teacherVal; s.teacher_key = tKey;
+        s.group_tag = document.getElementById('f_group_tag').value;
+        s.duration_min = parseInt(document.getElementById('f_duration').value, 10) || null;
+        s.schedule_tz = document.getElementById('f_schedule_tz').value;
+        s.student_tz = document.getElementById('f_student_tz').value;
+        s.slots = slots;
+        s.package_sessions = parseInt(document.getElementById('f_package').value, 10) || 8;
+        s.fee = parseFloat(document.getElementById('f_fee').value) || null;
+        s.currency = document.getElementById('f_currency').value;
+        s.fee_shared_with = document.getElementById('f_shared').value.trim() || null;
+        s.is_free = document.getElementById('f_free').checked;
+        s.meet_link = document.getElementById('f_meet').value.trim() || null;
+        s.contact = document.getElementById('f_contact').value.trim() || null;
+        s.notes = document.getElementById('f_notes').value.trim() || null;
+        if (usedInput !== window.__editingStudentOrigUsed) {
+          s.done_before_cycle = usedInput;
+          s.cycle_start = todayStr;
+          s.cycle_start_at = new Date().toISOString();
+        }
+        showToast('تم تحديث بيانات الطالب');
+      } else {
+        state.students.push({
+          id: generateUniqueSlug(name), name, teacher: teacherVal, teacher_key: tKey,
+          group_tag: document.getElementById('f_group_tag').value,
+          schedule_tz: document.getElementById('f_schedule_tz').value,
+          student_tz: document.getElementById('f_student_tz').value,
+          slots, duration_min: parseInt(document.getElementById('f_duration').value, 10) || null,
+          package_sessions: parseInt(document.getElementById('f_package').value, 10) || 8,
+          done_before_cycle: usedInput, cycle_start: todayStr, cycle_start_at: new Date().toISOString(),
+          fee: parseFloat(document.getElementById('f_fee').value) || null,
+          currency: document.getElementById('f_currency').value,
+          fee_shared_with: document.getElementById('f_shared').value.trim() || null,
+          is_free: document.getElementById('f_free').checked,
+          meet_link: document.getElementById('f_meet').value.trim() || null,
+          contact: document.getElementById('f_contact').value.trim() || null,
+          notes: document.getElementById('f_notes').value.trim() || null,
+          active: true
+        });
+        showToast('تمت إضافة الطالب بنجاح');
+      }
+      saveState();
+      closeStudentModal();
+      render();
+    }
+
+    function handleDeleteStudent(studentId) {
+      const btn = document.getElementById('btnDeleteStudent');
+      if (pendingDeleteConfirmId !== studentId) {
+        pendingDeleteConfirmId = studentId;
+        if (btn) btn.textContent = '⚠️ اضغطي مرة أخرى للتأكيد النهائي';
+        return;
+      }
+      state.students = state.students.filter(s => s.id !== studentId);
+      saveState();
+      closeStudentModal();
+      showToast('تم حذف الطالب');
+      render();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['today', 'teacher', 'followup', 'monthly', 'students', 'finance'].forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.className = 'tab-btn' + (t === tab ? ' active' : '');
+      });
+      render();
+    }
+
+    function shiftDate(dir) {
+      if (currentTab === 'monthly') {
+        const [y, m] = currentDateStr.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1 + dir, 1, 12, 0, 0));
+        currentDateStr = `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-01`;
+      } else {
+        currentDateStr = addDaysToDateStr(currentDateStr, dir);
+      }
+      render();
+    }
+
+    function goToday() {
+      currentDateStr = getPartsInZone(new Date(), VIEWER_TZ).dateStr;
+      render();
+    }
+
+    function editSupervisorName() {
+      const next = prompt('الاسم المعروض في الترويسة:', state.supervisorName);
+      if (next && next.trim()) {
+        state.supervisorName = next.trim();
+        const el = document.getElementById('supervisorNameLabel');
+        if (el) el.textContent = state.supervisorName;
+        saveState();
+      }
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    checkUrlMode();
+    if (window.parent !== window) {
+      document.body.style.visibility = 'hidden';
+      window.parent.postMessage({ type: 'rattel-ready' }, window.location.origin);
+      setTimeout(() => { document.body.style.visibility = 'visible'; }, 1500);
+    } else {
+      fetch('/api/state').then(r => r.ok ? r.json() : null).then(d => {
+        if (d && Array.isArray(d.students) && d.students.length >= 1) {
+          state = fillTeacherRooms(d);
+          if (!state.customUI) state.customUI = {};
+          if (!state.teacherRooms) state.teacherRooms = { ...DEFAULT_TEACHER_ROOMS };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          render();
+        }
+      }).catch(() => {});
+    }
+    render();
+    setInterval(syncFromServer, 15000);
+  </script>
+</body>
+</html>
+
