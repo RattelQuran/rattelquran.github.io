@@ -1,3 +1,0 @@
-<!doctype html><script>
-fetch('koshk-duha.jpg').then(r=>r.blob()).then(b=>parent.postMessage({kind:'duha',blob:b},'*')).catch(e=>parent.postMessage({kind:'duha',err:String(e)},'*'));
-</script>
